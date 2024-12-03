@@ -44,6 +44,15 @@ public class UserDirectory {
 	public List<User> getAllUsers() {
 		return new ArrayList<>(userList); // Return a copy of the user list
 	}
+	
+	public User AuthenticateUser(String username, String pass) {
+		for (User user : userList) {
+			if (user.IsValidUser(username, pass)) {
+				return user;
+			}
+		}
+		return null; //not found after going through the whole list
+	 }    
 
 	// Debugging: Display all users
 	public void displayUsers() {

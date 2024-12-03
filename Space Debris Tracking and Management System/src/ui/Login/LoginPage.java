@@ -4,7 +4,11 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Image;
 import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import model.AstroSky.AstroSky;
+import model.Users.User;
+import model.Users.UserDirectory;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -17,14 +21,16 @@ import javax.swing.JPanel;
  */
 public class LoginPage extends javax.swing.JPanel {
 	private JPanel mainJPanel;
+	private AstroSky astroSky;
 	private Image backgroundImage;
 	Color TRANSPARENT = new Color(0,0,0,0);
 	/**
 	 * Creates new form LoginPage
 	 */
-	public LoginPage(JPanel panel) {
+	public LoginPage(JPanel panel, AstroSky astroSky) {
 		initComponents();
 		mainJPanel = panel;
+		this.astroSky = astroSky;
 		this.backgroundImage = new ImageIcon("C:/Users/Lakshman/Downloads/wp4729468-earth-4k-wallpapers.jpg").getImage();
 		topPanel.setBackground(TRANSPARENT);
 		mainPanel.setBackground(TRANSPARENT);
@@ -215,19 +221,49 @@ public class LoginPage extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void loginBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginBtnActionPerformed
-        // TODO add your handling code here:
-        String usernameInput = username.getText();
-        String passwordInput = new String(password.getPassword());
+	// TODO add your handling code here:
+	String usernameInput = username.getText();
+	String passwordInput = new String(password.getPassword());
+	
+	// Check if the username and password fields are empty
+	if (usernameInput.trim().isEmpty() || passwordInput.trim().isEmpty()) {
+		// Display a message if either field is empty
+		JOptionPane.showMessageDialog(this, "Please enter both username and password.",  "Input Error", JOptionPane.ERROR_MESSAGE);
+		return;
+	}
+	
+	UserDirectory ud = astroSky.getUserDirectory();
+	
+	User user = ud.AuthenticateUser(usernameInput, passwordInput);
+	
+	// If authentication fails (user is null)
+	if (user == null) {
+		JOptionPane.showMessageDialog(this, "Invalid username or password.", "Login Error", JOptionPane.ERROR_MESSAGE);
+	} else {
+		String role = user.getRole();
+		
+		switch (role) {
+			case "Admin":
+				
+				
+				break;
+			default:
+				JOptionPane.showMessageDialog(this, "Unrecognized role.", "Login Error", JOptionPane.ERROR_MESSAGE);
+		}
+		
+		username.setText("");
+		password.setText("");
+	}
+		
+		
     }//GEN-LAST:event_loginBtnActionPerformed
 
     private void loginBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_loginBtnMouseExited
         // TODO add your handling code here:
-        loginBtn.setBackground(Color.BLACK);
     }//GEN-LAST:event_loginBtnMouseExited
 
     private void loginBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_loginBtnMouseEntered
         // TODO add your handling code here:
-        loginBtn.setBackground(Color.DARK_GRAY);
     }//GEN-LAST:event_loginBtnMouseEntered
 
 

@@ -5,6 +5,7 @@
 package ui;
 
 import java.awt.CardLayout;
+import model.AstroSky.AstroSky;
 import ui.Login.LoginPage;
 
 /**
@@ -13,12 +14,14 @@ import ui.Login.LoginPage;
  */
 public class MainFrame extends javax.swing.JFrame {
 
+	private AstroSky astroSky;
 	/**
 	 * Creates new form MainFrame
 	 */
 	public MainFrame() {
 		initComponents();
-		LoginPage loginPage = new LoginPage(mainPanel);
+		astroSky = new AstroSky();
+		LoginPage loginPage = new LoginPage(mainPanel, astroSky);
 		mainPanel.add("LoginPage", loginPage);
 		
 		CardLayout layout = (CardLayout) mainPanel.getLayout();
