@@ -9,26 +9,26 @@ package model.Users;
  * @author Lakshman
  */
 public class User {
-    private String userId; // Unique identifier for the user
+    private String email; // Unique identifier for the user
     private String username; // User's name
     private String password; // User's password
     private String role; // Role of the user (e.g., Admin, Debris Tracker, etc.)
 
     // Constructor
-    public User(String userId, String username, String password, String role) {
-        this.userId = userId;
+    public User(String email, String username, String password, String role) {
+        this.email = email;
         this.username = username;
         this.password = password;
         this.role = role;
     }
 
     // Getters and Setters
-    public String getUserId() {
-        return userId;
+    public String getEmail() {
+        return email;
     }
 
-    public void setUserId(String userId) {
-        this.userId = userId;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getUsername() {
@@ -58,10 +58,6 @@ public class User {
     // Overriding toString for better debugging
     @Override
     public String toString() {
-        return "User{" +
-                "userId='" + userId + '\'' +
-                ", username='" + username + '\'' +
-                ", role='" + role + '\'' +
-                '}';
+        return username;
     }
 }
