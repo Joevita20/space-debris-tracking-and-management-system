@@ -31,7 +31,7 @@ public class LoginPage extends javax.swing.JPanel {
 		initComponents();
 		mainJPanel = panel;
 		this.astroSky = astroSky;
-		this.backgroundImage = new ImageIcon("C:/Users/Lakshman/Downloads/wp4729468-earth-4k-wallpapers.jpg").getImage();
+		this.backgroundImage = new ImageIcon(getClass().getResource("/assets/earth-4k.jpg")).getImage();
 		topPanel.setBackground(TRANSPARENT);
 		mainPanel.setBackground(TRANSPARENT);
 		formContainerPanel.setBackground(TRANSPARENT);
