@@ -11,6 +11,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.table.DefaultTableModel;
+import model.AstroSky.EcoSystem;
 import model.Enterprise.Enterprise;
 import model.Entities.Debris;
 import model.Organization.OrbitalDebrisManagement;
@@ -29,16 +30,18 @@ public class Dashboard extends javax.swing.JPanel {
 	private UserAccount account;
 	private OrbitalDebrisManagement organization;
 	private Enterprise enterprise;	
+	private EcoSystem system;
 
 	/**
 	 * Creates new form Dashboard
 	 */
-	public Dashboard(JPanel mainJPanel, UserAccount account, Organization organization, Enterprise enterprise) {
+	public Dashboard(JPanel mainJPanel, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem system) {
 		initComponents();
 		this.mainJPanel = mainJPanel;
 		this.account = account;
 		this.organization = (OrbitalDebrisManagement) organization;
 		this.enterprise = enterprise;
+		this.system = system;
 		refreshTable();
 		
 	}
@@ -53,11 +56,12 @@ public class Dashboard extends javax.swing.JPanel {
 
 		// Populate the table with data
 		for (Debris debris : debrisList) {
-			Object[] row = new Object[4];
+			Object[] row = new Object[5];
 			row[0] = debris;      // Debris ID
 			row[1] = debris.getCoordinates();  // Coordinates
 			row[2] = debris.getSize();         // Size
 			row[3] = debris.getVelocity();     // Velocity
+			row[4] = debris.getStatus();
 			model.addRow(row);
 		}
 	}
@@ -88,14 +92,18 @@ public class Dashboard extends javax.swing.JPanel {
         odaViewDebrisStatusTitle = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(255, 255, 255));
-        setForeground(new java.awt.Color(51, 51, 51));
+        setForeground(new java.awt.Color(0, 0, 0));
 
+        odaDebrisID.setForeground(new java.awt.Color(0, 0, 0));
         odaDebrisID.setText("Debris ID");
 
+        odaCoordinates.setForeground(new java.awt.Color(0, 0, 0));
         odaCoordinates.setText("Coordinates");
 
+        odaSize.setForeground(new java.awt.Color(0, 0, 0));
         odaSize.setText("Size");
 
+        odaVelocity.setForeground(new java.awt.Color(0, 0, 0));
         odaVelocity.setText("Velocity");
 
         odaDebrisTable.setModel(new javax.swing.table.DefaultTableModel(
@@ -220,6 +228,7 @@ public class Dashboard extends javax.swing.JPanel {
         });
 
         odaViewDebrisStatusTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        odaViewDebrisStatusTitle.setForeground(new java.awt.Color(0, 0, 0));
         odaViewDebrisStatusTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         odaViewDebrisStatusTitle.setText("Orbital Debris Monitoring and Reporting");
 
@@ -416,7 +425,7 @@ public class Dashboard extends javax.swing.JPanel {
 	}
 
 	// Get the debris object from the table's selected row
-	Debris selectedDebris = organization.getDebrisList().get(selectedRow); // Ensure debrisList matches table rows
+	Debris selectedDebris = (Debris) odaDebrisTable.getValueAt(selectedRow, 0); // Ensure debrisList matches table rows
 
 	// Check if the status is "Completed"
 	String status = selectedDebris.getStatus(); // Assuming Debris has a getStatus() method
@@ -427,7 +436,7 @@ public class Dashboard extends javax.swing.JPanel {
 
 	// Navigate to the detailed view page
 	CardLayout layout = (CardLayout) mainJPanel.getLayout(); // Replace 'mainPanel' with your actual parent container
-	ViewStatusDetails panel = new ViewStatusDetails();
+	ViewStatusDetails panel = new ViewStatusDetails(mainJPanel, account, organization, selectedDebris);
 	mainJPanel.add("DebrisDetailsPage", panel); // Add the detailed view panel
 	layout.next(mainJPanel);
     }//GEN-LAST:event_odaViewDetailsBtnActionPerformed
@@ -451,28 +460,37 @@ public class Dashboard extends javax.swing.JPanel {
 	}
 
 	// Get the debris object from the table's selected row
-	Debris selectedDebris = organization.getDebrisList().get(selectedRow); // Ensure debrisList matches table rows
+	Debris selectedDebris = (Debris) odaDebrisTable.getValueAt(selectedRow, 0); // Ensure debrisList matches table rows
 
 	String status = selectedDebris.getStatus(); // Assuming Debris has a getStatus() method
-	if (!"In Progress".equalsIgnoreCase(status)) {
-		JOptionPane.showMessageDialog(this, "Cannot request for debris that's already in Completed status.", "Error", JOptionPane.ERROR_MESSAGE);
+	if ("Completed".equalsIgnoreCase(status) || "Sent".equalsIgnoreCase(status)) {
+		JOptionPane.showMessageDialog(this, "Cannot request for debris that's already in Completed or Sent status.", "Error", JOptionPane.ERROR_MESSAGE);
 		return;
 	}
-	AnalyzeDebrisRequest request = new AnalyzeDebrisRequest();
-	request.setDebris(selectedDebris);
-	request.setSender(account);
-	request.setStatus("Sent");
 	
+	Enterprise searchEnterprise = system.getNetworkList().get(0).getEnterpriseDirectory().findEnterprise("esa");
+		System.out.println(system.getNetworkList());
+		System.out.println(searchEnterprise);
+		
 	Organization org = null;
-	for (Organization organization : enterprise.getOrganizationDirectory().getOrganizationList()){
-		if (organization instanceof SpaceSituationalAwarenessManagement){
-			org = organization;
+	for (Organization x : searchEnterprise.getOrganizationDirectory().getOrganizationList()){
+		System.out.println(x.getName());
+		if (x instanceof SpaceSituationalAwarenessManagement){
+			org = x;
 			break;
 		}
 	}
 	if (org!=null){
+		AnalyzeDebrisRequest request = new AnalyzeDebrisRequest();
+		request.setDebris(selectedDebris);
+		request.setSender(account);
+		request.setStatus("Sent");
+		selectedDebris.setRequest(request);
+		selectedDebris.setStatus("Sent");
+		JOptionPane.showMessageDialog(this, "Request Created Successfully", "Info", JOptionPane.INFORMATION_MESSAGE);
 		org.getWorkQueue().getWorkRequestList().add(request);
 		account.getWorkQueue().getWorkRequestList().add(request);
+		refreshTable();
 	}
     }//GEN-LAST:event_odaNotifyESABtnActionPerformed
 

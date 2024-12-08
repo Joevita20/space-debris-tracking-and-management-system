@@ -20,6 +20,6 @@ public class OrbitalDebrisAnalyst extends Role{
 
 	@Override
 	public JPanel createWorkArea(JPanel userProcessContainer, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem business) {
-		return new DebrisAnalystWorkAreaJPanel(userProcessContainer, account, (OrbitalDebrisManagement) organization, enterprise);
+		return new DebrisAnalystWorkAreaJPanel(userProcessContainer, account, (OrbitalDebrisManagement) organization, enterprise, business);
 	}   
 }

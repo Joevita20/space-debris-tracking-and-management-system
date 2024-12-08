@@ -41,6 +41,11 @@ public class AnalyzeDebrisRequest extends WorkRequest{
     public void setTestResult(String riskLevel) {
         this.riskLevel = riskLevel;
     }
+	
+	@Override
+	public String toString() {
+		return debris.getDebrisID();
+	}
     
     
 }

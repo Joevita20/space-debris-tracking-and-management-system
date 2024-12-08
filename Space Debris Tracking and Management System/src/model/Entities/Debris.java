@@ -4,6 +4,8 @@
  */
 package model.Entities;
 
+import model.WorkQueue.AnalyzeDebrisRequest;
+
 /**
  *
  * @author Lakshman
@@ -15,6 +17,7 @@ public class Debris {
 	private double size;        // Size of the debris in meters
 	private double velocity;    // Velocity in meters per second
 	private String status;
+	private AnalyzeDebrisRequest request;
 
 	// Constructor
 	public Debris(String debrisID, String coordinates, double size, double velocity) {
@@ -27,6 +30,7 @@ public class Debris {
 
 	// Default constructor
 	public Debris() {
+		this.status = "In Progress";
 	}
 
 	// Getters and Setters
@@ -68,6 +72,14 @@ public class Debris {
 
 	public void setStatus(String status) {
 		this.status = status;
+	}
+
+	public AnalyzeDebrisRequest getRequest() {
+		return request;
+	}
+
+	public void setRequest(AnalyzeDebrisRequest request) {
+		this.request = request;
 	}
 	
 	

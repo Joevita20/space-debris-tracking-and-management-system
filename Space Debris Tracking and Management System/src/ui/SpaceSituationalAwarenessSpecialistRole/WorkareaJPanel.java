@@ -4,7 +4,21 @@
  */
 package ui.SpaceSituationalAwarenessSpecialistRole;
 
+import java.awt.CardLayout;
 import java.awt.Color;
+import java.awt.Image;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.table.DefaultTableModel;
+import model.Enterprise.Enterprise;
+import model.Entities.Debris;
+import model.Organization.Organization;
+import model.Organization.SpaceSituationalAwarenessManagement;
+import model.UserAccount.UserAccount;
+import model.WorkQueue.AnalyzeDebrisRequest;
+import model.WorkQueue.WorkRequest;
 
 
 /**
@@ -12,13 +26,53 @@ import java.awt.Color;
  * @author Joevita
  */
 public class WorkareaJPanel extends javax.swing.JPanel {
-
+	private JPanel mainJPanel;
+	private UserAccount account;
+	private SpaceSituationalAwarenessManagement organization;
+	private Enterprise enterprise;
     /**
      * Creates new form WorkareaJPanel
      */
-    public WorkareaJPanel() {
-        initComponents();
-    }
+	public WorkareaJPanel(JPanel mainJPanel, UserAccount account, Organization organization, Enterprise enterprise) {
+		initComponents();
+		this.mainJPanel = mainJPanel;
+		this.account = account;
+		this.organization = (SpaceSituationalAwarenessManagement) organization;
+		this.enterprise = enterprise;
+		refreshTable();
+	}
+
+	public void refreshTable(){
+		DefaultTableModel model = (DefaultTableModel) analystTable.getModel();
+		model.setRowCount(0);
+
+		// Get the list of work requests (AnalyzeDebrisRequest objects)
+		ArrayList<WorkRequest> workRequestList = organization.getWorkQueue().getWorkRequestList(); // Adjust method call as necessary
+		System.out.println(workRequestList.toString());
+
+		// Iterate over each work request
+		for (WorkRequest workRequest : workRequestList) {
+			if (workRequest instanceof AnalyzeDebrisRequest) {
+				AnalyzeDebrisRequest request = (AnalyzeDebrisRequest) workRequest;
+				Debris debris = request.getDebris(); // Get associated debris object
+
+				// Create a row with the required details
+				Object[] row = new Object[7];
+				row[0] = request; // Debris ID
+				row[1] = debris.getCoordinates(); // Coordinates
+				row[2] = debris.getSize(); // Size
+				row[3] = debris.getVelocity(); // Velocity
+				row[4] = request.getSender() != null ? request.getSender().getUsername() : "N/A"; // Sender
+				row[5] = request.getReceiver() != null ? request.getReceiver().getUsername() : "N/A"; // Receiver
+				row[6] = request.getStatus(); // Status
+
+				// Add the row to the table model
+				model.addRow(row);
+			}
+		}
+	}
+	
+	
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -100,10 +154,20 @@ public class WorkareaJPanel extends javax.swing.JPanel {
         assignBtn.setBackground(new java.awt.Color(0, 0, 0));
         assignBtn.setForeground(new java.awt.Color(255, 255, 255));
         assignBtn.setText("Assign to me");
+        assignBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                assignBtnActionPerformed(evt);
+            }
+        });
 
         processBtn.setBackground(new java.awt.Color(0, 0, 0));
         processBtn.setForeground(new java.awt.Color(255, 255, 255));
         processBtn.setText("Process");
+        processBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                processBtnActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -123,7 +187,7 @@ public class WorkareaJPanel extends javax.swing.JPanel {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(120, 120, 120))
+                .addGap(14, 14, 14))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -175,7 +239,42 @@ public class WorkareaJPanel extends javax.swing.JPanel {
 
     private void refreshBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_refreshBtnActionPerformed
         // TODO add your handling code here:
+	refreshTable();
     }//GEN-LAST:event_refreshBtnActionPerformed
+
+    private void assignBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_assignBtnActionPerformed
+        // TODO add your handling code here:
+	int selectedRow = analystTable.getSelectedRow(); // Get selected row index
+
+	// Check if a row is selected
+	if (selectedRow < 0) {
+		JOptionPane.showMessageDialog(this, "Please select a debris entry to view details.", "Error", JOptionPane.ERROR_MESSAGE);
+		return;
+	}
+
+	AnalyzeDebrisRequest request = (AnalyzeDebrisRequest) analystTable.getValueAt(selectedRow, 0); // Ensure debrisList matches table rows
+	request.setReceiver(account);
+	request.setStatus("Pending");
+	refreshTable();
+    }//GEN-LAST:event_assignBtnActionPerformed
+
+    private void processBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_processBtnActionPerformed
+        // TODO add your handling code here:
+	int selectedRow = analystTable.getSelectedRow(); // Get selected row index
+
+	// Check if a row is selected
+	if (selectedRow < 0) {
+		JOptionPane.showMessageDialog(this, "Please select a debris entry to view details.", "Error", JOptionPane.ERROR_MESSAGE);
+		return;
+	}
+	
+	AnalyzeDebrisRequest request = (AnalyzeDebrisRequest) analystTable.getValueAt(selectedRow, 0); // Ensure debrisList matches table rows
+	ProcessWorkRequestJPanel panel = new ProcessWorkRequestJPanel(mainJPanel, this.account, this.organization, request);
+	CardLayout layout = (CardLayout) mainJPanel.getLayout();
+
+	mainJPanel.add("Dashboard", panel);
+	layout.next(mainJPanel);
+    }//GEN-LAST:event_processBtnActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

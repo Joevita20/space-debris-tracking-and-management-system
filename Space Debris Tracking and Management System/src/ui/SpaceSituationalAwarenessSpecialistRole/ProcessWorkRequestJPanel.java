@@ -4,20 +4,35 @@
  */
 package ui.SpaceSituationalAwarenessSpecialistRole;
 
+import java.awt.CardLayout;
 import java.awt.Color;
+import java.awt.Component;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import model.Organization.Organization;
+import model.UserAccount.UserAccount;
+import model.WorkQueue.AnalyzeDebrisRequest;
 
 /**
  *
  * @author Joevita
  */
 public class ProcessWorkRequestJPanel extends javax.swing.JPanel {
-
+	private JPanel mainJPanel;
+	private UserAccount account;
+	private Organization organization;
+	private AnalyzeDebrisRequest request;
     /**
      * Creates new form ProcessWorkRequestJPanel
      */
-    public ProcessWorkRequestJPanel() {
-        initComponents();
-    }
+	public ProcessWorkRequestJPanel(JPanel mainJPanel, UserAccount account, Organization organization, AnalyzeDebrisRequest request) {
+		initComponents();
+		this.mainJPanel = mainJPanel;
+		this.account = account;
+		this.organization = organization;
+		this.request = request;
+
+	}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -43,6 +58,7 @@ public class ProcessWorkRequestJPanel extends javax.swing.JPanel {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         lblDescription.setBackground(new java.awt.Color(255, 255, 255));
+        lblDescription.setForeground(new java.awt.Color(0, 0, 0));
         lblDescription.setText("Description:");
 
         sendresultsBtn.setBackground(new java.awt.Color(0, 0, 0));
@@ -70,12 +86,12 @@ public class ProcessWorkRequestJPanel extends javax.swing.JPanel {
             }
         });
 
-        critcialBtn.setBackground(new java.awt.Color(0, 0, 0));
-        critcialBtn.setForeground(new java.awt.Color(255, 255, 255));
+        critcialBtn.setBackground(new java.awt.Color(255, 255, 255));
+        critcialBtn.setForeground(new java.awt.Color(0, 0, 0));
         critcialBtn.setText("Critical");
 
-        noncriticalBtn.setBackground(new java.awt.Color(0, 0, 0));
-        noncriticalBtn.setForeground(new java.awt.Color(255, 255, 255));
+        noncriticalBtn.setBackground(new java.awt.Color(255, 255, 255));
+        noncriticalBtn.setForeground(new java.awt.Color(0, 0, 0));
         noncriticalBtn.setText("Non-Critical");
 
         backBtn.setBackground(new java.awt.Color(0, 0, 0));
@@ -104,9 +120,11 @@ public class ProcessWorkRequestJPanel extends javax.swing.JPanel {
         });
 
         lblName1.setBackground(new java.awt.Color(255, 255, 255));
+        lblName1.setForeground(new java.awt.Color(0, 0, 0));
         lblName1.setText("Risk Level:");
 
         panelLbl.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        panelLbl.setForeground(new java.awt.Color(0, 0, 0));
         panelLbl.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         panelLbl.setText("Risk Level Indication");
 
@@ -189,6 +207,38 @@ public class ProcessWorkRequestJPanel extends javax.swing.JPanel {
 
     private void sendresultsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sendresultsBtnActionPerformed
         // TODO add your handling code here:
+	String riskLevel = null;
+	if (critcialBtn.isSelected()) {
+		riskLevel = "Critical";
+	} else if (noncriticalBtn.isSelected()) {
+		riskLevel = "Non-Critical";
+	}
+
+	if (riskLevel == null) {
+		JOptionPane.showMessageDialog(this, "Please select a risk level.", "Error", JOptionPane.ERROR_MESSAGE);
+		return;
+	}
+
+	// Get the description from the text field
+	String description = txtDescription.getText().trim();
+	if (description.isEmpty()) {
+		JOptionPane.showMessageDialog(this, "Please provide a description.", "Error", JOptionPane.ERROR_MESSAGE);
+		txtDescription.requestFocus();
+		return;
+	}
+
+	// Update the request object
+	request.setTestResult(riskLevel); // Set the risk level
+	request.setReceiver(account);
+	request.getDebris().setStatus("Completed");
+	request.setAnalysis(description); // Set the description
+	request.setStatus("Completed");  // Update the request status
+
+	// Notify the user
+	JOptionPane.showMessageDialog(this, "Results sent successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+
+	// Navigate back to the previous page
+	backBtnActionPerformed(null);
     }//GEN-LAST:event_sendresultsBtnActionPerformed
 
     private void backBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_backBtnMouseEntered
@@ -203,7 +253,13 @@ public class ProcessWorkRequestJPanel extends javax.swing.JPanel {
 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
         // TODO add your handling code here:
-
+	mainJPanel.remove(this);
+	Component[] componentArray = mainJPanel.getComponents();
+	Component component = componentArray[componentArray.length - 1];
+	WorkareaJPanel panel = (WorkareaJPanel) component;
+	panel.refreshTable();
+	CardLayout layout = (CardLayout) mainJPanel.getLayout();
+	layout.previous(mainJPanel);
     }//GEN-LAST:event_backBtnActionPerformed
 
 

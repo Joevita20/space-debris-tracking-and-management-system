@@ -10,6 +10,7 @@ import java.awt.Graphics;
 import java.awt.Image;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
+import model.AstroSky.EcoSystem;
 import model.Enterprise.Enterprise;
 import model.Organization.Organization;
 import model.UserAccount.UserAccount;
@@ -24,21 +25,23 @@ public class DebrisAnalystWorkAreaJPanel extends javax.swing.JPanel {
 	private UserAccount account;
 	private Organization organization;
 	private Enterprise enterprise;	
+	private EcoSystem system;
 	Color TRANSPARENT = new Color(0,0,0,0);
 
 
 	/**
 	 * Creates new form DebrisAnalyst
 	 */
-	public DebrisAnalystWorkAreaJPanel(JPanel mainJPanel, UserAccount account, Organization organization, Enterprise enterprise) {
+	public DebrisAnalystWorkAreaJPanel(JPanel mainJPanel, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem system) {
 		initComponents();
 		setBackgroundImage();
 		this.mainJPanel = mainJPanel;
 		this.account = account;
 		this.organization = organization;
 		this.enterprise = enterprise;
+		this.system = system;
 		
-		Dashboard panel = new Dashboard(formContainerPanel, this.account, this.organization, this.enterprise);
+		Dashboard panel = new Dashboard(formContainerPanel, this.account, this.organization, this.enterprise, this.system);
 		CardLayout layout = (CardLayout) formContainerPanel.getLayout();
 		
 		formContainerPanel.add("Dashboard", panel);

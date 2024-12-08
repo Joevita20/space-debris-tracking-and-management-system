@@ -7,19 +7,53 @@ package ui.OrbitalDebrisAnalystRole;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Component;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.table.DefaultTableModel;
+import model.Entities.Debris;
+import model.Organization.OrbitalDebrisManagement;
+import model.Organization.Organization;
+import model.UserAccount.UserAccount;
+import model.WorkQueue.AnalyzeDebrisRequest;
 
 /**
  *
  * @author mridu
  */
 public class ViewStatusDetails extends javax.swing.JPanel {
-
+	private JPanel mainJPanel;
+	private UserAccount account;
+	private Debris debris;
+	private OrbitalDebrisManagement organization;
     /**
      * Creates new form ViewStatusDetails
      */
-    public ViewStatusDetails() {
-        initComponents();
-    }
+	public ViewStatusDetails(JPanel mainJPanel, UserAccount account, Organization organization, Debris debris) {
+		initComponents();
+		this.mainJPanel = mainJPanel;
+		this.account = account;
+		this.debris = debris;
+		this.organization = (OrbitalDebrisManagement) organization;
+		populateTable();
+	}
+	
+	private void populateTable() {
+		// Assume debrisTable is your JTable
+		DefaultTableModel model = (DefaultTableModel) odaViewDebrisStatusTable.getModel();
+		model.setRowCount(0); // Clear existing rows
+
+		AnalyzeDebrisRequest request = debris.getRequest(); // Get the associated request
+
+		// Create a row
+		Object[] row = new Object[4];
+		row[0] = request; // Debris ID
+		row[1] = (request != null && request.getReceiver() != null) ? request.getReceiver().getUsername() : "N/A"; // Handled By
+		row[2] = (request != null) ? request.getTestResult() : "N/A"; // Risk Level
+		row[3] = (request != null) ? request.getAnalysis(): "N/A"; // Message
+
+		// Add the row to the table
+		model.addRow(row);
+	}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -35,6 +69,9 @@ public class ViewStatusDetails extends javax.swing.JPanel {
         odaViewDebrisStatusTable = new javax.swing.JTable();
         odaAlertMissionPlannerBtn = new javax.swing.JButton();
         odaBackBtn = new javax.swing.JButton();
+
+        setBackground(new java.awt.Color(255, 255, 255));
+        setForeground(new java.awt.Color(0, 0, 0));
 
         odaViewDebrisStatusTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         odaViewDebrisStatusTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -154,6 +191,16 @@ public class ViewStatusDetails extends javax.swing.JPanel {
 
     private void odaAlertMissionPlannerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_odaAlertMissionPlannerBtnActionPerformed
         // TODO add your handling code here:
+	int selectedRow = odaViewDebrisStatusTable.getSelectedRow(); // Get selected row index
+
+	// Check if a row is selected
+	if (selectedRow < 0) {
+		JOptionPane.showMessageDialog(this, "Please select a debris entry to view details.", "Error", JOptionPane.ERROR_MESSAGE);
+		return;
+	}
+	
+	AnalyzeDebrisRequest request = (AnalyzeDebrisRequest) odaViewDebrisStatusTable.getValueAt(selectedRow, 0); // Ensure debrisList matches table rows
+	
     }//GEN-LAST:event_odaAlertMissionPlannerBtnActionPerformed
 
     private void odaBackBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaBackBtnMouseEntered
@@ -168,6 +215,9 @@ public class ViewStatusDetails extends javax.swing.JPanel {
 
     private void odaBackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_odaBackBtnActionPerformed
         // TODO add your handling code here:
+	mainJPanel.remove(this);
+	CardLayout layout = (CardLayout) mainJPanel.getLayout();
+	layout.previous(mainJPanel);
     }//GEN-LAST:event_odaBackBtnActionPerformed
 
 
