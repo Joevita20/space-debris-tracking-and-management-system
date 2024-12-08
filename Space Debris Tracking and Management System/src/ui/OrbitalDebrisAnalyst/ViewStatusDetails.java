@@ -4,6 +4,9 @@
  */
 package ui.OrbitalDebrisAnalyst;
 
+import java.awt.CardLayout;
+import java.awt.Component;
+
 /**
  *
  * @author mridu
@@ -166,10 +169,6 @@ public class ViewStatusDetails extends javax.swing.JPanel {
         // TODO add your handling code here:
 
         mainJPanel.remove(this);
-        Component[] componentArray = mainJPanel.getComponents();
-        Component component = componentArray[componentArray.length - 1];
-        LandingArea panel = (LandingArea) component;
-        panel.populateTree();
         CardLayout layout = (CardLayout) mainJPanel.getLayout();
         layout.previous(mainJPanel);
     }//GEN-LAST:event_odaBackBtnActionPerformed
