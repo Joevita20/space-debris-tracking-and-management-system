@@ -35,6 +35,8 @@ public class ViewStatusDetails extends javax.swing.JPanel {
         odaAlertMissionPlannerBtn = new javax.swing.JButton();
         odaBackBtn = new javax.swing.JButton();
 
+        setBackground(new java.awt.Color(255, 255, 255));
+
         odaViewDebrisStatusTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         odaViewDebrisStatusTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         odaViewDebrisStatusTitle.setText("View Debris Status");
