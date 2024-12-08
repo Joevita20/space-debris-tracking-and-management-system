@@ -9,6 +9,7 @@ import model.AstroSky.EcoSystem;
 import model.Enterprise.Enterprise;
 import model.Organization.Organization;
 import model.UserAccount.UserAccount;
+import ui.SystemAdminRole.SystemAdminWorkAreaJPanel;
 
 /**
  *
@@ -17,6 +18,6 @@ import model.UserAccount.UserAccount;
 public class AdminRole extends Role {
 	@Override
 	public JPanel createWorkArea(JPanel userProcessContainer, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem business) {
-		return new AdminWorkAreaJPanel(userProcessContainer, enterprise);
+		return new SystemAdminWorkAreaJPanel(userProcessContainer, business);
 	}
 }
