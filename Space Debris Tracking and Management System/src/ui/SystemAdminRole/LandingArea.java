@@ -101,6 +101,11 @@ public class LandingArea extends javax.swing.JPanel {
         treePanel.setPreferredSize(new java.awt.Dimension(200, 575));
 
         jTree1.setForeground(new java.awt.Color(255, 255, 255));
+        jTree1.addTreeSelectionListener(new javax.swing.event.TreeSelectionListener() {
+            public void valueChanged(javax.swing.event.TreeSelectionEvent evt) {
+                jTree1ValueChanged(evt);
+            }
+        });
         jScrollPane1.setViewportView(jTree1);
 
         javax.swing.GroupLayout treePanelLayout = new javax.swing.GroupLayout(treePanel);
@@ -295,6 +300,14 @@ public class LandingArea extends javax.swing.JPanel {
 	CardLayout layout=(CardLayout) mainJPanel.getLayout();
 	layout.next(mainJPanel);
     }//GEN-LAST:event_btnManageAdminActionPerformed
+
+    private void jTree1ValueChanged(javax.swing.event.TreeSelectionEvent evt) {//GEN-FIRST:event_jTree1ValueChanged
+	// TODO add your handling code here:
+	DefaultMutableTreeNode selectedNode= (DefaultMutableTreeNode) jTree1.getLastSelectedPathComponent();
+	if(selectedNode!=null){
+		lblSelectedNode.setText(selectedNode.toString());
+	}
+    }//GEN-LAST:event_jTree1ValueChanged
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

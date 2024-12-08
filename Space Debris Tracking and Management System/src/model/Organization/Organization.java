@@ -23,18 +23,27 @@ public abstract class Organization {
     private int organizationID;
     private static int counter = 0;
 
-    public enum Type {
-        Admin("Admin Organization"), Doctor("Doctor Organization"), Lab("Lab Organization");
-        private String value;
+	public enum Type {
+		Admin("Admin Organization"), 
+		OrbitalDebrisManagement("Orbital Debris Management"), 
+		MissionPlanManagement("Mission Plan Management"),
+		SpaceSituationalAwarenessManagement("Space Situational Awareness Management"),
+		PolicyManagement("Policy Management"),
+		PayloadManagement("Payload Management"),
+		RoboticManagement("Robotic Management"),
+		LaunchManagement("Launch Management"),
+		MissionScheduleManagement("Mission Schedule Management");
+		
+		private String value;
 
-        private Type(String value) {
-            this.value = value;
-        }
+		private Type(String value) {
+			this.value = value;
+		}
 
-        public String getValue() {
-            return value;
-        }
-    }
+		public String getValue() {
+			return value;
+		}
+	}
 
     public Organization(String name) {
         this.name = name;

@@ -8,15 +8,9 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Image;
-import java.util.ArrayList;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
-import javax.swing.tree.DefaultMutableTreeNode;
-import javax.swing.tree.DefaultTreeModel;
 import model.AstroSky.EcoSystem;
-import model.Enterprise.Enterprise;
-import model.Network.Network;
-import model.Organization.Organization;
 
 /**
  *
