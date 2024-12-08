@@ -17,7 +17,15 @@ import model.UserAccount.UserAccount;
 public abstract class Role {
     
 	public enum RoleType{
-		Admin("Admin");
+		Admin("Admin"),
+		OrbitalDebrisAnalyst("Orbital Debris Analyst"),
+		MissionPlanner("Mission Planner"),
+		SpaceSituationalAwarenessSpecialist("Space Situational Awareness Specialist"),
+		PayloadIntegrationSpecialist("Payload Integration Specialist"), 
+		RoboticsEngineer("Robotics Engineer"),
+		LaunchEngineer("Launch Engineer"),
+		MissionScheduler("Mission Scheduler"),
+		PolicyStrategist("Policy Strategist");
 
 		private String value;
 		private RoleType(String value){
