@@ -85,6 +85,7 @@ public class SpaceTechnicianDashboard extends javax.swing.JPanel {
         tblProductCatalog1 = new javax.swing.JTable();
         search = new javax.swing.JTextField();
         btnSearchProduct = new javax.swing.JButton();
+        btnCheckOut3 = new javax.swing.JButton();
 
         splitPane.setDividerSize(0);
         splitPane.setOrientation(javax.swing.JSplitPane.VERTICAL_SPLIT);
@@ -316,9 +317,8 @@ public class SpaceTechnicianDashboard extends javax.swing.JPanel {
             .addGroup(quickActionsPanelLayout.createSequentialGroup()
                 .addGap(21, 21, 21)
                 .addGroup(quickActionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(quickActionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(headingHelper3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 160, Short.MAX_VALUE)
-                        .addComponent(heading3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(headingHelper3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(heading3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(addPersonQuickBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(listPeopleQuickBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(123, Short.MAX_VALUE))
@@ -587,6 +587,16 @@ public class SpaceTechnicianDashboard extends javax.swing.JPanel {
             }
         });
 
+        btnCheckOut3.setBackground(new java.awt.Color(0, 0, 0));
+        btnCheckOut3.setFont(new java.awt.Font("Lucida Grande", 1, 18)); // NOI18N
+        btnCheckOut3.setForeground(new java.awt.Color(255, 255, 255));
+        btnCheckOut3.setText("View Details");
+        btnCheckOut3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCheckOut3ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout orderHistoryTabLayout = new javax.swing.GroupLayout(orderHistoryTab);
         orderHistoryTab.setLayout(orderHistoryTabLayout);
         orderHistoryTabLayout.setHorizontalGroup(
@@ -601,6 +611,11 @@ public class SpaceTechnicianDashboard extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnSearchProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(83, 83, 83))
+            .addGroup(orderHistoryTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(orderHistoryTabLayout.createSequentialGroup()
+                    .addGap(346, 346, 346)
+                    .addComponent(btnCheckOut3, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(346, Short.MAX_VALUE)))
         );
         orderHistoryTabLayout.setVerticalGroup(
             orderHistoryTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -612,6 +627,11 @@ public class SpaceTechnicianDashboard extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(productcatalogScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(321, Short.MAX_VALUE))
+            .addGroup(orderHistoryTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(orderHistoryTabLayout.createSequentialGroup()
+                    .addGap(256, 256, 256)
+                    .addComponent(btnCheckOut3)
+                    .addContainerGap(257, Short.MAX_VALUE)))
         );
 
         mainTabsPanel.addTab("Debris Removal Mission Tracking", orderHistoryTab);
@@ -682,6 +702,10 @@ public class SpaceTechnicianDashboard extends javax.swing.JPanel {
         // Get the product name from the search text field
     }//GEN-LAST:event_btnSearchProductActionPerformed
 
+    private void btnCheckOut3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCheckOut3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnCheckOut3ActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton addPersonQuickBtn;
@@ -692,6 +716,7 @@ public class SpaceTechnicianDashboard extends javax.swing.JPanel {
     private javax.swing.JLabel avgSalaryLabel;
     private javax.swing.JButton btnCheckOut1;
     private javax.swing.JButton btnCheckOut2;
+    private javax.swing.JButton btnCheckOut3;
     private javax.swing.JButton btnSearchProduct;
     private javax.swing.JPanel contentPanel;
     private javax.swing.JLabel count;
