@@ -26,19 +26,160 @@ public class ViewStatusDetails extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        odaViewDebrisStatusTitle = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        odaViewDebrisStatusTable = new javax.swing.JTable();
+        odaAlertMissionPlannerBtn = new javax.swing.JButton();
+        odaBackBtn = new javax.swing.JButton();
+
+        odaViewDebrisStatusTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        odaViewDebrisStatusTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        odaViewDebrisStatusTitle.setText("View Debris Status");
+
+        odaViewDebrisStatusTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Debris ID", "Handled By", "Risk Level", "Message"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, true, true, true
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(odaViewDebrisStatusTable);
+
+        odaAlertMissionPlannerBtn.setBackground(new java.awt.Color(0, 0, 0));
+        odaAlertMissionPlannerBtn.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
+        odaAlertMissionPlannerBtn.setForeground(new java.awt.Color(255, 255, 255));
+        odaAlertMissionPlannerBtn.setText("Alert Mission Planner");
+        odaAlertMissionPlannerBtn.setBorder(null);
+        odaAlertMissionPlannerBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        odaAlertMissionPlannerBtn.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        odaAlertMissionPlannerBtn.setIconTextGap(5);
+        odaAlertMissionPlannerBtn.setMargin(new java.awt.Insets(10, 14, 3, 14));
+        odaAlertMissionPlannerBtn.setVerifyInputWhenFocusTarget(false);
+        odaAlertMissionPlannerBtn.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
+        odaAlertMissionPlannerBtn.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                odaAlertMissionPlannerBtnMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                odaAlertMissionPlannerBtnMouseExited(evt);
+            }
+        });
+        odaAlertMissionPlannerBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                odaAlertMissionPlannerBtnActionPerformed(evt);
+            }
+        });
+
+        odaBackBtn.setBackground(new java.awt.Color(0, 0, 0));
+        odaBackBtn.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
+        odaBackBtn.setForeground(new java.awt.Color(255, 255, 255));
+        odaBackBtn.setText("<< Back");
+        odaBackBtn.setBorder(null);
+        odaBackBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        odaBackBtn.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        odaBackBtn.setIconTextGap(5);
+        odaBackBtn.setMargin(new java.awt.Insets(10, 14, 3, 14));
+        odaBackBtn.setVerifyInputWhenFocusTarget(false);
+        odaBackBtn.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
+        odaBackBtn.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                odaBackBtnMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                odaBackBtnMouseExited(evt);
+            }
+        });
+        odaBackBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                odaBackBtnActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(351, 351, 351)
+                .addComponent(odaAlertMissionPlannerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(odaBackBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(jScrollPane1)
+                    .addComponent(odaViewDebrisStatusTitle, javax.swing.GroupLayout.DEFAULT_SIZE, 838, Short.MAX_VALUE))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(odaViewDebrisStatusTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(odaBackBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(43, 43, 43)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(27, 27, 27)
+                .addComponent(odaAlertMissionPlannerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(244, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void odaAlertMissionPlannerBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaAlertMissionPlannerBtnMouseEntered
+        // TODO add your handling code here:
+    }//GEN-LAST:event_odaAlertMissionPlannerBtnMouseEntered
+
+    private void odaAlertMissionPlannerBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaAlertMissionPlannerBtnMouseExited
+        // TODO add your handling code here:
+    }//GEN-LAST:event_odaAlertMissionPlannerBtnMouseExited
+
+    private void odaAlertMissionPlannerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_odaAlertMissionPlannerBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_odaAlertMissionPlannerBtnActionPerformed
+
+    private void odaBackBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaBackBtnMouseEntered
+        // TODO add your handling code here:
+        odaBackBtn.setBackground(Color.DARK_GRAY);
+    }//GEN-LAST:event_odaBackBtnMouseEntered
+
+    private void odaBackBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaBackBtnMouseExited
+        // TODO add your handling code here:
+        odaBackBtn.setBackground(Color.BLACK);
+    }//GEN-LAST:event_odaBackBtnMouseExited
+
+    private void odaBackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_odaBackBtnActionPerformed
+        // TODO add your handling code here:
+
+        mainJPanel.remove(this);
+        Component[] componentArray = mainJPanel.getComponents();
+        Component component = componentArray[componentArray.length - 1];
+        LandingArea panel = (LandingArea) component;
+        panel.populateTree();
+        CardLayout layout = (CardLayout) mainJPanel.getLayout();
+        layout.previous(mainJPanel);
+    }//GEN-LAST:event_odaBackBtnActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JButton odaAlertMissionPlannerBtn;
+    private javax.swing.JButton odaBackBtn;
+    private javax.swing.JTable odaViewDebrisStatusTable;
+    private javax.swing.JLabel odaViewDebrisStatusTitle;
     // End of variables declaration//GEN-END:variables
 }

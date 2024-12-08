@@ -26,170 +26,258 @@ public class Dashboard extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel5 = new javax.swing.JLabel();
-        nameJTextField = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        nameJTextField1 = new javax.swing.JTextField();
-        jLabel2 = new javax.swing.JLabel();
-        networkJComboBox = new javax.swing.JComboBox();
-        jLabel7 = new javax.swing.JLabel();
-        nameJTextField2 = new javax.swing.JTextField();
-        jLabel8 = new javax.swing.JLabel();
-        nameJTextField3 = new javax.swing.JTextField();
+        odaDebrisID = new javax.swing.JLabel();
+        odaDebrisIDTextField = new javax.swing.JTextField();
+        odaCoordinates = new javax.swing.JLabel();
+        odaCoordinatesTextField = new javax.swing.JTextField();
+        odaSize = new javax.swing.JLabel();
+        odaSizeTextField = new javax.swing.JTextField();
+        odaVelocity = new javax.swing.JLabel();
+        odaVelocityTextField = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
-        enterpriseJTable = new javax.swing.JTable();
-        submitBtn = new javax.swing.JButton();
+        odaDebrisTable = new javax.swing.JTable();
+        odaAddDebrisBtn = new javax.swing.JButton();
+        odaRefreshTableBtn = new javax.swing.JButton();
+        odaViewDetailsBtn = new javax.swing.JButton();
+        odaNotifyESABtn = new javax.swing.JButton();
+        odaViewDebrisStatusTitle = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(255, 255, 255));
         setForeground(new java.awt.Color(51, 51, 51));
 
-        jLabel5.setText("Debris ID");
+        odaDebrisID.setText("Debris ID");
 
-        jLabel6.setText("Coordinates");
+        odaCoordinates.setText("Coordinates");
 
-        jLabel2.setText("Risk Level");
+        odaSize.setText("Size");
 
-        networkJComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Low", "Moderate", "Critical" }));
-        networkJComboBox.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                networkJComboBoxActionPerformed(evt);
-            }
-        });
+        odaVelocity.setText("Velocity");
 
-        jLabel7.setText("Size");
-
-        jLabel8.setText("Velocity");
-
-        enterpriseJTable.setModel(new javax.swing.table.DefaultTableModel(
+        odaDebrisTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Debris ID", "Coordinates", "Size", "Velocity", "Risk Level", "Action"
+                "Debris ID", "Coordinates", "Size", "Velocity", "Status"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, true, true, true, true, true
+                false, true, true, true, true
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(enterpriseJTable);
+        jScrollPane1.setViewportView(odaDebrisTable);
 
-        submitBtn.setBackground(new java.awt.Color(0, 0, 0));
-        submitBtn.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
-        submitBtn.setForeground(new java.awt.Color(255, 255, 255));
-        submitBtn.setText("Add");
-        submitBtn.setBorder(null);
-        submitBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        submitBtn.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-        submitBtn.setIconTextGap(5);
-        submitBtn.setMargin(new java.awt.Insets(10, 14, 3, 14));
-        submitBtn.setVerifyInputWhenFocusTarget(false);
-        submitBtn.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
-        submitBtn.addMouseListener(new java.awt.event.MouseAdapter() {
+        odaAddDebrisBtn.setBackground(new java.awt.Color(0, 0, 0));
+        odaAddDebrisBtn.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
+        odaAddDebrisBtn.setForeground(new java.awt.Color(255, 255, 255));
+        odaAddDebrisBtn.setText("Add Debris");
+        odaAddDebrisBtn.setBorder(null);
+        odaAddDebrisBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        odaAddDebrisBtn.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        odaAddDebrisBtn.setIconTextGap(5);
+        odaAddDebrisBtn.setMargin(new java.awt.Insets(10, 14, 3, 14));
+        odaAddDebrisBtn.setVerifyInputWhenFocusTarget(false);
+        odaAddDebrisBtn.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
+        odaAddDebrisBtn.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                submitBtnMouseEntered(evt);
+                odaAddDebrisBtnMouseEntered(evt);
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                submitBtnMouseExited(evt);
+                odaAddDebrisBtnMouseExited(evt);
             }
         });
-        submitBtn.addActionListener(new java.awt.event.ActionListener() {
+        odaAddDebrisBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                submitBtnActionPerformed(evt);
+                odaAddDebrisBtnActionPerformed(evt);
             }
         });
+
+        odaRefreshTableBtn.setBackground(new java.awt.Color(0, 0, 0));
+        odaRefreshTableBtn.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
+        odaRefreshTableBtn.setForeground(new java.awt.Color(255, 255, 255));
+        odaRefreshTableBtn.setText("Refresh Table");
+        odaRefreshTableBtn.setBorder(null);
+        odaRefreshTableBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        odaRefreshTableBtn.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        odaRefreshTableBtn.setIconTextGap(5);
+        odaRefreshTableBtn.setMargin(new java.awt.Insets(10, 14, 3, 14));
+        odaRefreshTableBtn.setVerifyInputWhenFocusTarget(false);
+        odaRefreshTableBtn.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
+        odaRefreshTableBtn.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                odaRefreshTableBtnMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                odaRefreshTableBtnMouseExited(evt);
+            }
+        });
+        odaRefreshTableBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                odaRefreshTableBtnActionPerformed(evt);
+            }
+        });
+
+        odaViewDetailsBtn.setBackground(new java.awt.Color(0, 0, 0));
+        odaViewDetailsBtn.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
+        odaViewDetailsBtn.setForeground(new java.awt.Color(255, 255, 255));
+        odaViewDetailsBtn.setText("View Details");
+        odaViewDetailsBtn.setBorder(null);
+        odaViewDetailsBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        odaViewDetailsBtn.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        odaViewDetailsBtn.setIconTextGap(5);
+        odaViewDetailsBtn.setMargin(new java.awt.Insets(10, 14, 3, 14));
+        odaViewDetailsBtn.setVerifyInputWhenFocusTarget(false);
+        odaViewDetailsBtn.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
+        odaViewDetailsBtn.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                odaViewDetailsBtnMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                odaViewDetailsBtnMouseExited(evt);
+            }
+        });
+        odaViewDetailsBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                odaViewDetailsBtnActionPerformed(evt);
+            }
+        });
+
+        odaNotifyESABtn.setBackground(new java.awt.Color(0, 0, 0));
+        odaNotifyESABtn.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
+        odaNotifyESABtn.setForeground(new java.awt.Color(255, 255, 255));
+        odaNotifyESABtn.setText("Notify ESA");
+        odaNotifyESABtn.setBorder(null);
+        odaNotifyESABtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        odaNotifyESABtn.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        odaNotifyESABtn.setIconTextGap(5);
+        odaNotifyESABtn.setMargin(new java.awt.Insets(10, 14, 3, 14));
+        odaNotifyESABtn.setVerifyInputWhenFocusTarget(false);
+        odaNotifyESABtn.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
+        odaNotifyESABtn.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                odaNotifyESABtnMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                odaNotifyESABtnMouseExited(evt);
+            }
+        });
+        odaNotifyESABtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                odaNotifyESABtnActionPerformed(evt);
+            }
+        });
+
+        odaViewDebrisStatusTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        odaViewDebrisStatusTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        odaViewDebrisStatusTitle.setText("Orbital Debris Monitoring and Reporting");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(310, 310, 310)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(jLabel8)
-                    .addComponent(jLabel7)
-                    .addComponent(jLabel5)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(jLabel6)
-                        .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.TRAILING)))
+                    .addComponent(odaVelocity)
+                    .addComponent(odaSize)
+                    .addComponent(odaDebrisID)
+                    .addComponent(odaCoordinates))
                 .addGap(53, 53, 53)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(networkJComboBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(nameJTextField1)
-                            .addComponent(nameJTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 136, Short.MAX_VALUE))
+                            .addComponent(odaCoordinatesTextField)
+                            .addComponent(odaDebrisIDTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 136, Short.MAX_VALUE))
                         .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(nameJTextField2)
-                    .addComponent(nameJTextField3))
+                    .addComponent(odaSizeTextField)
+                    .addComponent(odaVelocityTextField))
                 .addGap(287, 287, 287))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(729, 729, 729)
+                        .addComponent(odaRefreshTableBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane1))
+                .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(submitBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(309, 309, 309))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(odaAddDebrisBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(345, 345, 345))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(odaViewDetailsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(odaNotifyESABtn, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap())))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(odaViewDebrisStatusTitle, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(57, 57, 57)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
-                    .addComponent(nameJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel6)
-                    .addComponent(nameJTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel7)
-                    .addComponent(nameJTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel8)
-                    .addComponent(nameJTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(networkJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(29, 29, 29)
-                .addComponent(submitBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(31, 31, 31)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(91, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(odaViewDebrisStatusTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(odaNotifyESABtn, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(42, 42, 42)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(odaDebrisID)
+                            .addComponent(odaDebrisIDTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(odaCoordinates)
+                            .addComponent(odaCoordinatesTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(odaSize)
+                            .addComponent(odaSizeTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(odaVelocity)
+                            .addComponent(odaVelocityTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(26, 26, 26)
+                        .addComponent(odaAddDebrisBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(48, 48, 48)
+                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(odaRefreshTableBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(odaViewDetailsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(54, 54, 54))
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void networkJComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_networkJComboBoxActionPerformed
-
-        Network network = (Network) networkJComboBox.getSelectedItem();
-        if (network != null){
-            populateEnterpriseComboBox(network);
-        }
-    }//GEN-LAST:event_networkJComboBoxActionPerformed
-
-    private void submitBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_submitBtnMouseEntered
+    private void odaAddDebrisBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaAddDebrisBtnMouseEntered
         // TODO add your handling code here:
-    }//GEN-LAST:event_submitBtnMouseEntered
+    }//GEN-LAST:event_odaAddDebrisBtnMouseEntered
 
-    private void submitBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_submitBtnMouseExited
+    private void odaAddDebrisBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaAddDebrisBtnMouseExited
         // TODO add your handling code here:
-    }//GEN-LAST:event_submitBtnMouseExited
+    }//GEN-LAST:event_odaAddDebrisBtnMouseExited
 
-    private void submitBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitBtnActionPerformed
+    private void odaAddDebrisBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_odaAddDebrisBtnActionPerformed
         // TODO add your handling code here:
         Enterprise enterprise = (Enterprise) enterpriseJComboBox.getSelectedItem();
 
         String username = usernameJTextField.getText();
         String password = String.valueOf(passwordJPasswordField.getPassword());
-        String name = nameJTextField.getText();
+        String name = odaDebrisIDTextField.getText();
 
         // Validations
         if (enterprise == null) {
@@ -208,7 +296,7 @@ public class Dashboard extends javax.swing.JPanel {
         }
         if (name.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Name cannot be empty.", "Error", JOptionPane.ERROR_MESSAGE);
-            nameJTextField.requestFocus();
+            odaDebrisIDTextField.requestFocus();
             return;
         }
 
@@ -234,23 +322,61 @@ public class Dashboard extends javax.swing.JPanel {
         // Clear input fields after successful submission
         usernameJTextField.setText("");
         passwordJPasswordField.setText("");
-        nameJTextField.setText("");
-    }//GEN-LAST:event_submitBtnActionPerformed
+        odaDebrisIDTextField.setText("");
+    }//GEN-LAST:event_odaAddDebrisBtnActionPerformed
+
+    private void odaRefreshTableBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaRefreshTableBtnMouseEntered
+        // TODO add your handling code here:
+    }//GEN-LAST:event_odaRefreshTableBtnMouseEntered
+
+    private void odaRefreshTableBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaRefreshTableBtnMouseExited
+        // TODO add your handling code here:
+    }//GEN-LAST:event_odaRefreshTableBtnMouseExited
+
+    private void odaRefreshTableBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_odaRefreshTableBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_odaRefreshTableBtnActionPerformed
+
+    private void odaViewDetailsBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaViewDetailsBtnMouseEntered
+        // TODO add your handling code here:
+    }//GEN-LAST:event_odaViewDetailsBtnMouseEntered
+
+    private void odaViewDetailsBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaViewDetailsBtnMouseExited
+        // TODO add your handling code here:
+    }//GEN-LAST:event_odaViewDetailsBtnMouseExited
+
+    private void odaViewDetailsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_odaViewDetailsBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_odaViewDetailsBtnActionPerformed
+
+    private void odaNotifyESABtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaNotifyESABtnMouseEntered
+        // TODO add your handling code here:
+    }//GEN-LAST:event_odaNotifyESABtnMouseEntered
+
+    private void odaNotifyESABtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaNotifyESABtnMouseExited
+        // TODO add your handling code here:
+    }//GEN-LAST:event_odaNotifyESABtnMouseExited
+
+    private void odaNotifyESABtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_odaNotifyESABtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_odaNotifyESABtnActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JTable enterpriseJTable;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextField nameJTextField;
-    private javax.swing.JTextField nameJTextField1;
-    private javax.swing.JTextField nameJTextField2;
-    private javax.swing.JTextField nameJTextField3;
-    private javax.swing.JComboBox networkJComboBox;
-    private javax.swing.JButton submitBtn;
+    private javax.swing.JButton odaAddDebrisBtn;
+    private javax.swing.JLabel odaCoordinates;
+    private javax.swing.JTextField odaCoordinatesTextField;
+    private javax.swing.JLabel odaDebrisID;
+    private javax.swing.JTextField odaDebrisIDTextField;
+    private javax.swing.JTable odaDebrisTable;
+    private javax.swing.JButton odaNotifyESABtn;
+    private javax.swing.JButton odaRefreshTableBtn;
+    private javax.swing.JLabel odaSize;
+    private javax.swing.JTextField odaSizeTextField;
+    private javax.swing.JLabel odaVelocity;
+    private javax.swing.JTextField odaVelocityTextField;
+    private javax.swing.JLabel odaViewDebrisStatusTitle;
+    private javax.swing.JButton odaViewDetailsBtn;
     // End of variables declaration//GEN-END:variables
 }
