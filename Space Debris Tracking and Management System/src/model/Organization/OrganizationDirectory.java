@@ -23,9 +23,23 @@ public class OrganizationDirectory {
         return organizationList;
     }
 
-    public Organization createOrganization(Type type) {
-        Organization organization = null;
+	public Organization createOrganization(Type type) {
+		Organization organization = null;
+		
+		if (type.getValue().equals(Type.MissionPlanManagement.getValue())){
+			organization = new MissionPlanManagement();
+			organizationList.add(organization);
+		} else if (type.getValue().equals(Type.OrbitalDebrisManagement.getValue())){
+			organization = new OrbitalDebrisManagement();
+			organizationList.add(organization);
+		} else if (type.getValue().equals(Type.PolicyManagement.getValue())){
+			organization = new PolicyManagement();
+			organizationList.add(organization);
+		} else if (type.getValue().equals(Type.SpaceSituationalAwarenessManagement.getValue())){
+			organization = new SpaceSituationalAwarenessManagement();
+			organizationList.add(organization);
+		}
 
-        return organization;
-    }
+		return organization;
+	}
 }
