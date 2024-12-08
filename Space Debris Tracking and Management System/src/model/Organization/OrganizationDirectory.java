@@ -38,6 +38,18 @@ public class OrganizationDirectory {
 		} else if (type.getValue().equals(Type.SpaceSituationalAwarenessManagement.getValue())){
 			organization = new SpaceSituationalAwarenessManagement();
 			organizationList.add(organization);
+		} else if (type.getValue().equals(Type.PayloadManagement.getValue())){
+			organization = new PayloadManagement();
+			organizationList.add(organization);
+		} else if (type.getValue().equals(Type.RoboticManagement.getValue())){
+			organization = new RoboticManagement();
+			organizationList.add(organization);
+		} else if (type.getValue().equals(Type.LaunchManagement.getValue())){
+			organization = new LaunchManagement();
+			organizationList.add(organization);
+		} else if (type.getValue().equals(Type.MissionScheduleManagement.getValue())){
+			organization = new MissionScheduleManagement();
+			organizationList.add(organization);
 		}
 
 		return organization;
