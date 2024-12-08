@@ -7,8 +7,8 @@ import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import model.AstroSky.AstroSky;
-import model.Users.User;
-import model.Users.UserDirectory;
+import model.UserAccount.User;
+import model.UserAccount.UserDirectory;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
