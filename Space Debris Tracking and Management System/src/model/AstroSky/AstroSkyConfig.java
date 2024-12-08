@@ -4,13 +4,20 @@
  */
 package model.AstroSky;
 
+import model.Employee.Employee;
+import model.Role.SystemAdminRole;
+
 /**
  *
  * @author Lakshman
  */
-public class AstroSky {
+public class AstroSkyConfig {
 	public static EcoSystem configure(){
 		EcoSystem system = EcoSystem.getInstance();
+		
+		Employee employee = system.getEmployeeDirectory().createEmployee("sysadmin");
+
+		system.getUserAccountDirectory().createUserAccount("sysadmin", "sysadmin", employee, new SystemAdminRole());
 
 		return system;
 	}

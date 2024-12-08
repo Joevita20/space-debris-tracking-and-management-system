@@ -10,7 +10,7 @@ import com.db4o.ObjectSet;
 import com.db4o.config.EmbeddedConfiguration;
 import com.db4o.ta.TransparentPersistenceSupport;
 import java.nio.file.Paths;
-import model.AstroSky.AstroSky;
+import model.AstroSky.AstroSkyConfig;
 import model.AstroSky.EcoSystem;
 
 /**
@@ -68,7 +68,7 @@ public class DB4OUtil {
 		ObjectSet<EcoSystem> systems = conn.query(EcoSystem.class); // Change to the object you want to save
 		EcoSystem system;
 		if (systems.isEmpty()) {
-			system = AstroSky.configure();  // If there's no System in the record, create a new one
+			system = AstroSkyConfig.configure();  // If there's no System in the record, create a new one
 		}
 		else{
 			system = systems.get(systems.size() - 1);

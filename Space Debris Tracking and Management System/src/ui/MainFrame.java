@@ -5,7 +5,7 @@
 package ui;
 
 import java.awt.CardLayout;
-import model.AstroSky.AstroSky;
+import model.AstroSky.AstroSkyConfig;
 import model.AstroSky.EcoSystem;
 import model.DB4O.DB4OUtil;
 import ui.Login.LoginPage;

@@ -28,8 +28,16 @@ public class EnterpriseDirectory {
     
     //Create enterprise
     public Enterprise createAndAddEnterprise(String name,Enterprise.EnterpriseType type){
-        Enterprise enterprise=null;
-        return enterprise;
+	Enterprise enterprise=null;
+	if(type == Enterprise.EnterpriseType.SpaceAgency){
+		enterprise=new SpaceAgencyEnterprise(name);
+		enterpriseList.add(enterprise);
+	} 
+	else if(type == Enterprise.EnterpriseType.OrbitalSolution){
+		enterprise=new OrbitalSolutionEnterprise(name);
+		enterpriseList.add(enterprise);
+	} 
+	return enterprise;
     }
 }
 
