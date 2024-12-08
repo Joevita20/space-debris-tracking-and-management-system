@@ -16,6 +16,7 @@ public class OrganizationDirectory {
     private ArrayList<Organization> organizationList;
 
     public OrganizationDirectory() {
+	System.out.println("HI");
         organizationList = new ArrayList();
     }
 

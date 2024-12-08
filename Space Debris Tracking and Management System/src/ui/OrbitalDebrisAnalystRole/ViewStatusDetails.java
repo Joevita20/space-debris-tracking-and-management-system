@@ -5,6 +5,7 @@
 package ui.OrbitalDebrisAnalystRole;
 
 import java.awt.CardLayout;
+import java.awt.Color;
 import java.awt.Component;
 
 /**
@@ -167,10 +168,6 @@ public class ViewStatusDetails extends javax.swing.JPanel {
 
     private void odaBackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_odaBackBtnActionPerformed
         // TODO add your handling code here:
-
-        mainJPanel.remove(this);
-        CardLayout layout = (CardLayout) mainJPanel.getLayout();
-        layout.previous(mainJPanel);
     }//GEN-LAST:event_odaBackBtnActionPerformed
 
 
