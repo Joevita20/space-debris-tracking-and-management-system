@@ -6,6 +6,8 @@ package model.Role;
 
 import javax.swing.JPanel;
 import model.AstroSky.EcoSystem;
+import model.Enterprise.Enterprise;
+import model.Organization.Organization;
 import model.UserAccount.UserAccount;
 
 /**
@@ -15,7 +17,7 @@ import model.UserAccount.UserAccount;
 public abstract class Role {
     
 	public enum RoleType{
-		Admin("Admin"),
+		Admin("Admin");
 
 		private String value;
 		private RoleType(String value){
@@ -32,7 +34,7 @@ public abstract class Role {
 		}
 	}
 
-	public abstract JPanel createWorkArea(JPanel userProcessContainer, UserAccount account, Organization organization,  nterprise enterprise, EcoSystem business);
+	public abstract JPanel createWorkArea(JPanel userProcessContainer, UserAccount account, Organization organization,  Enterprise enterprise, EcoSystem business);
 
 	@Override
 	public String toString() {

@@ -6,6 +6,8 @@ package ui;
 
 import java.awt.CardLayout;
 import model.AstroSky.AstroSky;
+import model.AstroSky.EcoSystem;
+import model.DB4O.DB4OUtil;
 import ui.Login.LoginPage;
 
 /**
@@ -14,14 +16,15 @@ import ui.Login.LoginPage;
  */
 public class MainFrame extends javax.swing.JFrame {
 
-	private AstroSky astroSky;
+	private EcoSystem system;
+	private DB4OUtil dB4OUtil = DB4OUtil.getInstance();
 	/**
 	 * Creates new form MainFrame
 	 */
 	public MainFrame() {
 		initComponents();
-		astroSky = new AstroSky();
-		LoginPage loginPage = new LoginPage(mainPanel, astroSky);
+		system = dB4OUtil.retrieveSystem();
+		LoginPage loginPage = new LoginPage(mainPanel, system);
 		mainPanel.add("LoginPage", loginPage);
 		
 		CardLayout layout = (CardLayout) mainPanel.getLayout();

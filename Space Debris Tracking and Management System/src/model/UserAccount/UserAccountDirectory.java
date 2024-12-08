@@ -6,6 +6,7 @@ package model.UserAccount;
 
 import java.util.ArrayList;
 import model.Employee.Employee;
+import model.Role.Role;
 
 /**
  *

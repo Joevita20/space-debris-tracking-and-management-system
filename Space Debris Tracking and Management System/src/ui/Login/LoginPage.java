@@ -1,14 +1,17 @@
 package ui.Login;
 
+import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Image;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import model.AstroSky.AstroSky;
-import model.UserAccount.User;
-import model.UserAccount.UserDirectory;
+import model.AstroSky.EcoSystem;
+import model.Enterprise.Enterprise;
+import model.Network.Network;
+import model.Organization.Organization;
+import model.UserAccount.UserAccount;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -21,16 +24,16 @@ import model.UserAccount.UserDirectory;
  */
 public class LoginPage extends javax.swing.JPanel {
 	private JPanel mainJPanel;
-	private AstroSky astroSky;
+	private EcoSystem system;
 	private Image backgroundImage;
 	Color TRANSPARENT = new Color(0,0,0,0);
 	/**
 	 * Creates new form LoginPage
 	 */
-	public LoginPage(JPanel panel, AstroSky astroSky) {
+	public LoginPage(JPanel panel, EcoSystem system) {
 		initComponents();
 		mainJPanel = panel;
-		this.astroSky = astroSky;
+		this.system = system;
 		this.backgroundImage = new ImageIcon(getClass().getResource("/assets/earth-4k.jpg")).getImage();
 		topPanel.setBackground(TRANSPARENT);
 		mainPanel.setBackground(TRANSPARENT);
@@ -232,30 +235,58 @@ public class LoginPage extends javax.swing.JPanel {
 		return;
 	}
 	
-	UserDirectory ud = astroSky.getUserDirectory();
+	//Step1: Check in the system admin user account directory if you have the user
+	UserAccount userAccount=system.getUserAccountDirectory().authenticateUser(usernameInput, passwordInput);
+	Enterprise inEnterprise=null;
+	Organization inOrganization=null;
 	
-	User user = ud.AuthenticateUser(usernameInput, passwordInput);
-	
-	// If authentication fails (user is null)
-	if (user == null) {
-		JOptionPane.showMessageDialog(this, "Invalid username or password.", "Login Error", JOptionPane.ERROR_MESSAGE);
-	} else {
-		String role = user.getRole();
-		
-		switch (role) {
-			case "Admin":
-				
-				
-				break;
-			default:
-				JOptionPane.showMessageDialog(this, "Unrecognized role.", "Login Error", JOptionPane.ERROR_MESSAGE);
+	if (userAccount == null) {
+		// Step 2: Iterate through each network
+		for (Network network : system.getNetworkList()) {
+			// Step 2.a: Check each enterprise in the network
+			for (Enterprise enterprise : network.getEnterpriseDirectory().getEnterpriseList()) {
+				// Authenticate user at the enterprise level
+				userAccount = enterprise.getUserAccountDirectory().authenticateUser(usernameInput, passwordInput);
+
+				if (userAccount != null) {
+					inEnterprise = enterprise;
+					break; // Exit the enterprise loop if user is found
+				}
+
+				// Step 3: Check each organization within the enterprise
+				for (Organization organization : enterprise.getOrganizationDirectory().getOrganizationList()) {
+					userAccount = organization.getUserAccountDirectory().authenticateUser(usernameInput, passwordInput);
+
+					if (userAccount != null) {
+						inEnterprise = enterprise;
+						inOrganization = organization;
+						break; // Exit the organization loop if user is found
+					}
+				}
+
+				if (inOrganization != null) {
+					break; // Exit the enterprise loop if user is found in an organization
+				}
+			}
+
+			if (inEnterprise != null) {
+				break; // Exit the network loop if user is found
+			}
 		}
-		
-		username.setText("");
-		password.setText("");
 	}
-		
-		
+
+	if(userAccount==null){
+		JOptionPane.showMessageDialog(this, "Invalid credentials", "Login Error", JOptionPane.ERROR_MESSAGE);
+		return;
+	}
+	else{
+		CardLayout layout=(CardLayout) mainJPanel.getLayout();
+		mainJPanel.add("workArea",userAccount.getRole().createWorkArea(mainJPanel, userAccount, inOrganization, inEnterprise, system));
+		layout.next(mainJPanel);
+	}
+	
+	username.setText("");
+	password.setText("");
     }//GEN-LAST:event_loginBtnActionPerformed
 
     private void loginBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_loginBtnMouseExited

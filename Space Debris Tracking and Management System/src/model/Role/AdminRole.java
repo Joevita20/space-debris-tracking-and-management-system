@@ -6,13 +6,15 @@ package model.Role;
 
 import javax.swing.JPanel;
 import model.AstroSky.EcoSystem;
+import model.Enterprise.Enterprise;
+import model.Organization.Organization;
 import model.UserAccount.UserAccount;
 
 /**
  *
  * @author Lakshman
  */
-public class AdminRole {
+public class AdminRole extends Role {
 	@Override
 	public JPanel createWorkArea(JPanel userProcessContainer, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem business) {
 		return new AdminWorkAreaJPanel(userProcessContainer, enterprise);

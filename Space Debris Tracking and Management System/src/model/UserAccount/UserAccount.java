@@ -5,6 +5,8 @@
 package model.UserAccount;
 
 import model.Employee.Employee;
+import model.Role.Role;
+import model.WorkQueue.WorkQueue;
 
 /**
  *
@@ -56,8 +58,6 @@ public class UserAccount {
 	public WorkQueue getWorkQueue() {
 		return workQueue;
 	}
-
-
 
 	@Override
 	public String toString() {

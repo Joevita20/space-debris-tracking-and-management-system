@@ -5,12 +5,16 @@
 package model.AstroSky;
 
 import java.util.ArrayList;
+import model.Network.Network;
+import model.Organization.Organization;
+import model.Role.Role;
+import model.Role.SystemAdminRole;
 
 /**
  *
  * @author Lakshman
  */
-public class EcoSystem {
+public class EcoSystem extends Organization {
 	private static EcoSystem business;
 	private ArrayList<Network> networkList;
 	public static EcoSystem getInstance(){
