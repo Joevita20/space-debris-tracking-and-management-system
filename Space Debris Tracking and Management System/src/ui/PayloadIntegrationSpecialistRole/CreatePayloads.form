@@ -107,6 +107,9 @@
   <SubComponents>
     <Component class="javax.swing.JLabel" name="cpPayloadWeight">
       <Properties>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="0" green="0" red="0" type="rgb"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Payload Weight"/>
       </Properties>
     </Component>
@@ -114,6 +117,9 @@
     </Component>
     <Component class="javax.swing.JLabel" name="cpPowerRequirement">
       <Properties>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="0" green="0" red="0" type="rgb"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Power Requirements"/>
       </Properties>
     </Component>
@@ -121,6 +127,9 @@
     </Component>
     <Component class="javax.swing.JLabel" name="cpPayloadMaterial">
       <Properties>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="0" green="0" red="0" type="rgb"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Payload Material"/>
       </Properties>
     </Component>
@@ -163,6 +172,9 @@
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Segoe UI" size="24" style="1"/>
         </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="0" green="0" red="0" type="rgb"/>
+        </Property>
         <Property name="horizontalAlignment" type="int" value="0"/>
         <Property name="text" type="java.lang.String" value="Create Payload Specifications"/>
       </Properties>
@@ -201,6 +213,9 @@
     </Component>
     <Component class="javax.swing.JLabel" name="cpPayloadID">
       <Properties>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="0" green="0" red="0" type="rgb"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Payload ID"/>
       </Properties>
     </Component>
@@ -210,6 +225,9 @@
     </Component>
     <Component class="javax.swing.JLabel" name="cpPayloadType">
       <Properties>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="0" green="0" red="0" type="rgb"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Payload Type"/>
       </Properties>
     </Component>

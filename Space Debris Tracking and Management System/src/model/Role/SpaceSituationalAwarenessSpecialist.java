@@ -19,6 +19,6 @@ import ui.SpaceSituationalAwarenessSpecialistRole.AwarenessSpecialistWorkAreaJPa
 public class SpaceSituationalAwarenessSpecialist extends Role{
 	@Override
 	public JPanel createWorkArea(JPanel userProcessContainer, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem business) {
-		return new AwarenessSpecialistWorkAreaJPanel(userProcessContainer, account, (SpaceSituationalAwarenessManagement)organization, enterprise);
+		return new AwarenessSpecialistWorkAreaJPanel(userProcessContainer, account, (SpaceSituationalAwarenessManagement)organization, enterprise, business);
 	}
 }

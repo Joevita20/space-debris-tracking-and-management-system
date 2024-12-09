@@ -23,8 +23,7 @@ public abstract class Role {
 		SpaceSituationalAwarenessSpecialist("Space Situational Awareness Specialist"),
 		PayloadIntegrationSpecialist("Payload Integration Specialist"), 
 		RoboticsEngineer("Robotics Engineer"),
-		LaunchEngineer("Launch Engineer"),
-		MissionScheduler("Mission Scheduler");
+		LaunchEngineer("Launch Engineer");
 
 		private String value;
 		private RoleType(String value){

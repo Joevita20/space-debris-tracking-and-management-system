@@ -25,11 +25,13 @@ import model.WorkQueue.WorkRequest;
  * @author Joevita
  */
 public class WorkareaJPanel extends javax.swing.JPanel {
+
 	private JPanel mainJPanel;
 	private UserAccount account;
 	private MissionPlanManagement organization;
 	private EcoSystem system;
 	private Enterprise enterprise;
+
 	/**
 	 * Creates new form WorkareaJPanel
 	 */
@@ -43,7 +45,7 @@ public class WorkareaJPanel extends javax.swing.JPanel {
 		refreshTable();
 	}
 
-	public void refreshTable(){
+	public void refreshTable() {
 		DefaultTableModel model = (DefaultTableModel) analystTable.getModel();
 		model.setRowCount(0);
 
@@ -57,12 +59,13 @@ public class WorkareaJPanel extends javax.swing.JPanel {
 				MissionPlannerRequest request = (MissionPlannerRequest) workRequest;
 
 				// Create a row with the required details
-				Object[] row = new Object[5];
+				Object[] row = new Object[6];
 				row[0] = request; // Debris ID
-				row[1] = request.getRequest().getTestResult(); 
-				row[2] = request.getRequest().getMessage(); 
+				row[1] = request.getRequest().getTestResult();
+				row[2] = request.getRequest().getMessage();
 				row[3] = request.getSender() != null ? request.getSender().getUsername() : "N/A"; // Sender
 				row[4] = request.getReceiver() != null ? request.getReceiver().getUsername() : "N/A"; // Receiver
+				row[5] = request.getStatus();
 
 				// Add the row to the table model
 				model.addRow(row);
@@ -123,20 +126,20 @@ public class WorkareaJPanel extends javax.swing.JPanel {
 
         analystTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "Debris ID", "Risk Level", "Message", "Sender", "Receiver"
+                "Debris ID", "Risk Level", "Message", "Sender", "Receiver", "Status"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
+                java.lang.String.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false
+                false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -161,6 +164,11 @@ public class WorkareaJPanel extends javax.swing.JPanel {
         processBtn.setBackground(new java.awt.Color(0, 0, 0));
         processBtn.setForeground(new java.awt.Color(255, 255, 255));
         processBtn.setText("Proceed to Launch");
+        processBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                processBtnActionPerformed(evt);
+            }
+        });
 
         processBtn1.setBackground(new java.awt.Color(0, 0, 0));
         processBtn1.setForeground(new java.awt.Color(255, 255, 255));
@@ -244,42 +252,65 @@ public class WorkareaJPanel extends javax.swing.JPanel {
 
     private void refreshBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_refreshBtnActionPerformed
 		// TODO add your handling code here:
-	refreshTable();
+		refreshTable();
     }//GEN-LAST:event_refreshBtnActionPerformed
 
     private void assignBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_assignBtnActionPerformed
-        // TODO add your handling code here:
-	int selectedRow = analystTable.getSelectedRow(); // Get selected row index
+		// TODO add your handling code here:
+		int selectedRow = analystTable.getSelectedRow(); // Get selected row index
 
-	// Check if a row is selected
-	if (selectedRow < 0) {
-		JOptionPane.showMessageDialog(this, "Please select a debris entry to view details.", "Error", JOptionPane.ERROR_MESSAGE);
-		return;
-	}
+		// Check if a row is selected
+		if (selectedRow < 0) {
+			JOptionPane.showMessageDialog(this, "Please select a debris entry to view details.", "Error", JOptionPane.ERROR_MESSAGE);
+			return;
+		}
 
-	MissionPlannerRequest request = (MissionPlannerRequest) analystTable.getValueAt(selectedRow, 0); // Ensure debrisList matches table rows
-	request.setReceiver(account);
-	request.setStatus("Pending");
-	refreshTable();
+		MissionPlannerRequest request = (MissionPlannerRequest) analystTable.getValueAt(selectedRow, 0); // Ensure debrisList matches table rows
+		request.setReceiver(account);
+		request.setStatus("Authorization Pending");
+		refreshTable();
     }//GEN-LAST:event_assignBtnActionPerformed
 
     private void processBtn1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_processBtn1ActionPerformed
-        // TODO add your handling code here:
-	int selectedRow = analystTable.getSelectedRow(); // Get selected row index
+		// TODO add your handling code here:
+		int selectedRow = analystTable.getSelectedRow(); // Get selected row index
 
-	// Check if a row is selected
-	if (selectedRow < 0) {
-		JOptionPane.showMessageDialog(this, "Please select a debris entry to view details.", "Error", JOptionPane.ERROR_MESSAGE);
-		return;
-	}
+		// Check if a row is selected
+		if (selectedRow < 0) {
+			JOptionPane.showMessageDialog(this, "Please select a mission entry to plan mission.", "Error", JOptionPane.ERROR_MESSAGE);
+			return;
+		}
 
-	MissionPlannerRequest request = (MissionPlannerRequest) analystTable.getValueAt(selectedRow, 0); // Ensure debrisList matches table rows
-	
-	CardLayout layout = (CardLayout) mainJPanel.getLayout(); // Replace 'mainPanel' with your actual parent container
-	ProcessWorkRequestJPanel panel = new ProcessWorkRequestJPanel(mainJPanel, account, organization, enterprise, system, request);
-	mainJPanel.add("DebrisDetailsPage", panel); // Add the detailed view panel
-	layout.next(mainJPanel);
+		MissionPlannerRequest request = (MissionPlannerRequest) analystTable.getValueAt(selectedRow, 0); // Ensure debrisList matches table rows
+
+		CardLayout layout = (CardLayout) mainJPanel.getLayout(); // Replace 'mainPanel' with your actual parent container
+		ProcessWorkRequestJPanel panel = new ProcessWorkRequestJPanel(mainJPanel, account, organization, enterprise, system, request);
+		mainJPanel.add("DebrisDetailsPage", panel); // Add the detailed view panel
+		layout.next(mainJPanel);
     }//GEN-LAST:event_processBtn1ActionPerformed
+
+    private void processBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_processBtnActionPerformed
+		// TODO add your handling code here:
+		int selectedRow = analystTable.getSelectedRow(); // Get selected row index
+
+		// Check if a row is selected
+		if (selectedRow < 0) {
+			JOptionPane.showMessageDialog(this, "Please select a mission entry to view details.", "Error", JOptionPane.ERROR_MESSAGE);
+			return;
+		}
+
+		MissionPlannerRequest request = (MissionPlannerRequest) analystTable.getValueAt(selectedRow, 0); // Ensure debrisList matches table rows
+
+		if (!"Ready to Launch!".equalsIgnoreCase(request.getStatus())) {
+			JOptionPane.showMessageDialog(this, "There are some requests still pending for this mission, so cannot prepare to launch!", "Error", JOptionPane.ERROR_MESSAGE);
+			return;
+		}
+		
+		CardLayout layout = (CardLayout) mainJPanel.getLayout(); // Replace 'mainPanel' with your actual parent container
+		LaunchDetails panel = new LaunchDetails(mainJPanel, account, organization, enterprise, system, request);
+		mainJPanel.add("DebrisDetailsPage", panel); // Add the detailed view panel
+		layout.next(mainJPanel);
+    }//GEN-LAST:event_processBtnActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

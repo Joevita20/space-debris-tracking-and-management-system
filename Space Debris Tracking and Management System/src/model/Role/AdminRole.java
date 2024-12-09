@@ -18,6 +18,6 @@ import ui.EnterpriseAdminRole.AdminWorkAreaJPanel;
 public class AdminRole extends Role {
 	@Override
 	public JPanel createWorkArea(JPanel userProcessContainer, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem business) {
-		return new AdminWorkAreaJPanel(userProcessContainer, enterprise);
+		return new AdminWorkAreaJPanel(userProcessContainer, enterprise, business);
 	}
 }

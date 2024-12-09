@@ -10,7 +10,16 @@ package model.WorkQueue;
  */
 public class MissionPlannerRequest extends WorkRequest{
 	private AnalyzeDebrisRequest request;
+	private PayloadRequest req;
 
+	public PayloadRequest getReq() {
+		return req;
+	}
+
+	public void setReq(PayloadRequest req) {
+		this.req = req;
+	}
+	
 	public AnalyzeDebrisRequest getRequest() {
 		return request;
 	}

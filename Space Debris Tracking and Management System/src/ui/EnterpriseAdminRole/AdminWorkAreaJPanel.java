@@ -11,6 +11,7 @@ import java.awt.Image;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 import model.AstroSky.EcoSystem;
+import model.DB4O.DB4OUtil;
 import model.Enterprise.Enterprise;
 
 /**
@@ -20,16 +21,19 @@ import model.Enterprise.Enterprise;
 public class AdminWorkAreaJPanel extends javax.swing.JPanel {
 	private JPanel mainJPanel;
 	private Enterprise enterprise;
+	private EcoSystem system;
 	private Image backgroundImage;
+	private DB4OUtil dB4OUtil = DB4OUtil.getInstance();
 	Color TRANSPARENT = new Color(0,0,0,0);
 	/**
 	 * Creates new form AdminWorkAreaJPanel
 	 */
-	public AdminWorkAreaJPanel(JPanel mainJPanel, Enterprise enterprise) {
+	public AdminWorkAreaJPanel(JPanel mainJPanel, Enterprise enterprise, EcoSystem system) {
 		initComponents();
 		setBackgroundImage();
 		this.mainJPanel = mainJPanel;
 		this.enterprise = enterprise;
+		this.system = system;
 		
 		LandingArea panel = new LandingArea(formContainerPanel, this.enterprise);
 		CardLayout layout = (CardLayout) formContainerPanel.getLayout();
@@ -166,6 +170,7 @@ public class AdminWorkAreaJPanel extends javax.swing.JPanel {
 
     private void logoutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutBtnActionPerformed
 	// TODO add your handling code here:
+	dB4OUtil.storeSystem(system);
 	mainJPanel.remove(this);
 	CardLayout layout = (CardLayout) mainJPanel.getLayout();
 	layout.previous(mainJPanel);

@@ -11,6 +11,7 @@ import java.awt.Image;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 import model.AstroSky.EcoSystem;
+import model.DB4O.DB4OUtil;
 import model.Enterprise.Enterprise;
 import model.Organization.Organization;
 import model.UserAccount.UserAccount;
@@ -27,6 +28,7 @@ public class MissionPlannerWorkAreaJPanel extends javax.swing.JPanel {
 	private Organization organization;
 	private EcoSystem system;
 	private Enterprise enterprise;
+	private DB4OUtil dB4OUtil = DB4OUtil.getInstance();
 	Color TRANSPARENT = new Color(0, 0, 0, 0);
 
 	/**
@@ -175,6 +177,7 @@ public class MissionPlannerWorkAreaJPanel extends javax.swing.JPanel {
 
     private void logoutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutBtnActionPerformed
 		// TODO add your handling code here:
+		dB4OUtil.storeSystem(system);
 		mainPanel.remove(this);
 		CardLayout layout = (CardLayout) mainPanel.getLayout();
 		layout.previous(mainPanel);

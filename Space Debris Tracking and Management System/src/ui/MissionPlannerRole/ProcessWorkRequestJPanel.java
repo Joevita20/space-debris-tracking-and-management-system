@@ -4,14 +4,18 @@
  */
 package ui.MissionPlannerRole;
 
+import java.awt.CardLayout;
 import java.awt.Color;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import model.AstroSky.EcoSystem;
 import model.Enterprise.Enterprise;
 import model.Organization.MissionPlanManagement;
 import model.Organization.Organization;
+import model.Organization.PayloadManagement;
 import model.UserAccount.UserAccount;
 import model.WorkQueue.MissionPlannerRequest;
+import model.WorkQueue.PayloadRequest;
 
 /**
  *
@@ -37,7 +41,7 @@ public class ProcessWorkRequestJPanel extends javax.swing.JPanel {
 		this.organization = (MissionPlanManagement) organization;
 		this.system = system;
 		this.request = request;
-		
+
 		txtDescription1.setText(request.toString());
 		txtDescription1.setEnabled(false);
 	}
@@ -218,6 +222,37 @@ public class ProcessWorkRequestJPanel extends javax.swing.JPanel {
 
     private void sendresultsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sendresultsBtnActionPerformed
 		// TODO add your handling code here:
+		String payloadRequirementID = txtDescription.getText().trim();
+		String payloadRequirementType = (String) jComboBox1.getSelectedItem();
+
+		// Validation: Payload Requirement ID
+		if (payloadRequirementID.isEmpty()) {
+			JOptionPane.showMessageDialog(this, "Payload Requirement ID cannot be empty.", "Error", JOptionPane.ERROR_MESSAGE);
+			txtDescription.requestFocus();
+			return;
+		}
+
+		Enterprise searchEnterprise = system.getNetworkList().get(0).getEnterpriseDirectory().findEnterprise("astroscale");
+
+		Organization org = null;
+		for (Organization x : searchEnterprise.getOrganizationDirectory().getOrganizationList()) {
+			if (x instanceof PayloadManagement) {
+				org = x;
+				break;
+			}
+		}
+		if (org != null) {
+			PayloadRequest pRequest = new PayloadRequest();
+			pRequest.setRequest(this.request);
+			pRequest.setSender(account);
+			pRequest.setStatus("Sent");
+			pRequest.setPayloadId(payloadRequirementID);
+			pRequest.setPayloadType(payloadRequirementType);
+
+			JOptionPane.showMessageDialog(this, "Request Created Successfully", "Info", JOptionPane.INFORMATION_MESSAGE);
+			org.getWorkQueue().getWorkRequestList().add(pRequest);
+			account.getWorkQueue().getWorkRequestList().add(pRequest);
+		}
     }//GEN-LAST:event_sendresultsBtnActionPerformed
 
     private void backBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_backBtnMouseEntered
@@ -232,6 +267,9 @@ public class ProcessWorkRequestJPanel extends javax.swing.JPanel {
 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
 		// TODO add your handling code here:
+		mainJPanel.remove(this);
+		CardLayout layout = (CardLayout) mainJPanel.getLayout();
+		layout.previous(mainJPanel);
     }//GEN-LAST:event_backBtnActionPerformed
 
 
