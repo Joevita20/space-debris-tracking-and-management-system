@@ -5,19 +5,60 @@
 package ui.RoboticsEngineerRole;
 
 import java.awt.Color;
+import java.awt.Image;
+import java.util.List;
+import javax.swing.JPanel;
+import javax.swing.table.DefaultTableModel;
+import model.AstroSky.EcoSystem;
+import model.Enterprise.Enterprise;
+import model.Entities.Debris;
+import model.Organization.OrbitalDebrisManagement;
+import model.Organization.Organization;
+import model.UserAccount.UserAccount;
 
 /**
  *
  * @author Joevita
  */
 public class WorkAreaJPanel extends javax.swing.JPanel {
+        private Image backgroundImage;
+        private JPanel mainJPanel;
+        private UserAccount account;
+        private OrbitalDebrisManagement organization;
+        private Enterprise enterprise;	
+        private EcoSystem system;
 
     /**
      * Creates new form WorkAreaJPanel
      */
-    public WorkAreaJPanel() {
+    public WorkAreaJPanel(JPanel mainJPanel, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem system) {
         initComponents();
+        this.mainJPanel = mainJPanel;
+	this.account = account;
+	this.organization = (OrbitalDebrisManagement) organization;
+	this.enterprise = enterprise;
+	this.system = system;
+	refreshTable();
     }
+    private void refreshTable() {
+		// Assuming 'organization' is the current organization and it has a 'getDebrisList()' method
+		DefaultTableModel model = (DefaultTableModel) analystTable.getModel(); // Assume debrisTable is your JTable
+		model.setRowCount(0); // Clear existing rows
+
+		// Retrieve the debris list from the organization
+		List<Debris> debrisList = organization.getDebrisList(); // Adjust method call if necessary
+
+		// Populate the table with data
+		for (Debris debris : debrisList) {
+			Object[] row = new Object[5];
+			row[0] = debris;      // Debris ID
+			row[1] = debris.getCoordinates();  // Coordinates
+			row[2] = debris.getSize();         // Size
+			row[3] = debris.getVelocity();     // Velocity
+			row[4] = debris.getStatus();
+			model.addRow(row);
+		}
+	}
 
     /**
      * This method is called from within the constructor to initialize the form.
