@@ -28,11 +28,9 @@ public abstract class Organization {
 		OrbitalDebrisManagement("Orbital Debris Management"), 
 		MissionPlanManagement("Mission Plan Management"),
 		SpaceSituationalAwarenessManagement("Space Situational Awareness Management"),
-		PolicyManagement("Policy Management"),
 		PayloadManagement("Payload Management"),
 		RoboticManagement("Robotic Management"),
-		LaunchManagement("Launch Management"),
-		MissionScheduleManagement("Mission Schedule Management");
+		LaunchManagement("Launch Management");
 		
 		private String value;
 
