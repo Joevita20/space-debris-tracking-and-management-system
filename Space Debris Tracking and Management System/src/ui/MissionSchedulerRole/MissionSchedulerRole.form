@@ -25,7 +25,7 @@
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="1" attributes="0">
-                      <Component id="odaViewDebrisStatusTitle" pref="847" max="32767" attributes="0"/>
+                      <Component id="missionSchedulingTitle" pref="847" max="32767" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="1" attributes="0">
@@ -33,17 +33,17 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="1" attributes="0">
                               <Group type="103" groupAlignment="1" attributes="0">
-                                  <Component id="odaDebrisID" min="-2" max="-2" attributes="0"/>
-                                  <Component id="odaVelocity" alignment="1" min="-2" max="-2" attributes="0"/>
-                                  <Component id="odaSize" alignment="1" min="-2" max="-2" attributes="0"/>
-                                  <Component id="odaCoordinates" min="-2" max="-2" attributes="0"/>
+                                  <Component id="missionSchedulingDebrisID" min="-2" max="-2" attributes="0"/>
+                                  <Component id="missionSchedulingLaunchDate" alignment="1" min="-2" max="-2" attributes="0"/>
+                                  <Component id="missionSchedulingRocketName" alignment="1" min="-2" max="-2" attributes="0"/>
+                                  <Component id="missionSchedulingPayloadID" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="37" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                  <Component id="odaSizeTextField" alignment="1" max="32767" attributes="0"/>
-                                  <Component id="jDateChooser1" alignment="1" pref="140" max="32767" attributes="0"/>
-                                  <Component id="odaCoordinatesTextField" alignment="1" max="32767" attributes="0"/>
-                                  <Component id="odaDebrisIDTextField" max="32767" attributes="0"/>
+                                  <Component id="missionSchedulingLaunchDateTextField" alignment="1" pref="140" max="32767" attributes="0"/>
+                                  <Component id="missionSchedulingPayloadIDTextField" alignment="1" max="32767" attributes="0"/>
+                                  <Component id="missionSchedulingDebrisIDTextField" max="32767" attributes="0"/>
+                                  <Component id="missionSchedulingRocketNameTextField" alignment="0" pref="140" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="278" max="-2" attributes="0"/>
                           </Group>
@@ -61,28 +61,28 @@
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
-              <Component id="odaViewDebrisStatusTitle" min="-2" pref="34" max="-2" attributes="0"/>
+              <Component id="missionSchedulingTitle" min="-2" pref="34" max="-2" attributes="0"/>
               <EmptySpace min="-2" pref="125" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="odaDebrisIDTextField" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="odaDebrisID" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="missionSchedulingDebrisIDTextField" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="missionSchedulingDebrisID" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="separate" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="odaCoordinatesTextField" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="odaCoordinates" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="missionSchedulingPayloadIDTextField" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="missionSchedulingPayloadID" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="separate" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="odaSize" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="odaSizeTextField" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="missionSchedulingRocketName" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="missionSchedulingRocketNameTextField" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace type="separate" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="1" attributes="0">
-                  <Component id="jDateChooser1" min="-2" max="-2" attributes="0"/>
-                  <Component id="odaVelocity" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="missionSchedulingLaunchDate" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="missionSchedulingLaunchDateTextField" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace min="-2" pref="37" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
               <Component id="odaAddDebrisBtn" min="-2" pref="30" max="-2" attributes="0"/>
               <EmptySpace pref="191" max="32767" attributes="0"/>
           </Group>
@@ -90,7 +90,7 @@
     </DimensionLayout>
   </Layout>
   <SubComponents>
-    <Component class="javax.swing.JLabel" name="odaViewDebrisStatusTitle">
+    <Component class="javax.swing.JLabel" name="missionSchedulingTitle">
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Segoe UI" size="24" style="1"/>
@@ -99,31 +99,31 @@
         <Property name="text" type="java.lang.String" value="Mission Scheduling"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JLabel" name="odaDebrisID">
+    <Component class="javax.swing.JLabel" name="missionSchedulingDebrisID">
       <Properties>
         <Property name="text" type="java.lang.String" value="Debris ID"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="odaDebrisIDTextField">
+    <Component class="javax.swing.JTextField" name="missionSchedulingDebrisIDTextField">
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="odaDebrisIDTextFieldActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="missionSchedulingDebrisIDTextFieldActionPerformed"/>
       </Events>
     </Component>
-    <Component class="javax.swing.JLabel" name="odaCoordinates">
+    <Component class="javax.swing.JLabel" name="missionSchedulingPayloadID">
       <Properties>
         <Property name="text" type="java.lang.String" value="Payload ID"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="odaCoordinatesTextField">
+    <Component class="javax.swing.JTextField" name="missionSchedulingPayloadIDTextField">
     </Component>
-    <Component class="javax.swing.JLabel" name="odaSize">
+    <Component class="javax.swing.JLabel" name="missionSchedulingRocketName">
       <Properties>
         <Property name="text" type="java.lang.String" value="Rocket Name"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="odaSizeTextField">
+    <Component class="javax.swing.JTextField" name="missionSchedulingLaunchDateTextField">
     </Component>
-    <Component class="javax.swing.JLabel" name="odaVelocity">
+    <Component class="javax.swing.JLabel" name="missionSchedulingLaunchDate">
       <Properties>
         <Property name="text" type="java.lang.String" value="Launch Date"/>
       </Properties>
@@ -160,7 +160,7 @@
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="odaAddDebrisBtnActionPerformed"/>
       </Events>
     </Component>
-    <Component class="com.toedter.calendar.JDateChooser" name="jDateChooser1">
+    <Component class="javax.swing.JTextField" name="missionSchedulingRocketNameTextField">
     </Component>
   </SubComponents>
 </Form>
