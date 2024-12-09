@@ -10,6 +10,8 @@ import java.awt.Graphics;
 import java.awt.Image;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
+import model.AstroSky.EcoSystem;
+import model.Enterprise.Enterprise;
 import model.Organization.Organization;
 import model.UserAccount.UserAccount;
 
@@ -18,31 +20,42 @@ import model.UserAccount.UserAccount;
  * @author mridu
  */
 public class DebrisAnalystWorkAreaJPanel extends javax.swing.JPanel {
-    private Image backgroundImage;
-    private JPanel mainJPanel;
-    private UserAccount account;
-    private Organization organization;
-    Color TRANSPARENT = new Color(0,0,0,0);
-    
+	private Image backgroundImage;
+	private JPanel mainJPanel;
+	private UserAccount account;
+	private Organization organization;
+	private Enterprise enterprise;	
+	private EcoSystem system;
+	Color TRANSPARENT = new Color(0,0,0,0);
 
-    /**
-     * Creates new form DebrisAnalyst
-     */
-    public DebrisAnalystWorkAreaJPanel(JPanel mainJPanel, UserAccount account, Organization organization) {
-        initComponents();
-        setBackgroundImage();
-        this.mainJPanel = mainJPanel;
-        this.account = account;
-        this.organization = organization;
-    }
-    
-    private void setBackgroundImage() {
+
+	/**
+	 * Creates new form DebrisAnalyst
+	 */
+	public DebrisAnalystWorkAreaJPanel(JPanel mainJPanel, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem system) {
+		initComponents();
+		setBackgroundImage();
+		this.mainJPanel = mainJPanel;
+		this.account = account;
+		this.organization = organization;
+		this.enterprise = enterprise;
+		this.system = system;
+		
+		Dashboard panel = new Dashboard(formContainerPanel, this.account, this.organization, this.enterprise, this.system);
+		CardLayout layout = (CardLayout) formContainerPanel.getLayout();
+		
+		formContainerPanel.add("Dashboard", panel);
+		layout.next(formContainerPanel);
+		
+	}
+
+	private void setBackgroundImage() {
 		this.backgroundImage = new ImageIcon(getClass().getResource("/assets/admin-4k.jpg")).getImage();
 		topPanel.setBackground(TRANSPARENT);
 		mainPanel.setBackground(TRANSPARENT);
 	}
-    
-    @Override
+
+	@Override
 	protected void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		// Draw the image scaled to the panel size

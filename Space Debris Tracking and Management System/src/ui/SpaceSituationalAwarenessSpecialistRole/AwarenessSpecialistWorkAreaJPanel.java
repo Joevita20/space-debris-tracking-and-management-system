@@ -10,6 +10,7 @@ import java.awt.Graphics;
 import java.awt.Image;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
+import model.Enterprise.Enterprise;
 import model.Organization.Organization;
 import model.UserAccount.UserAccount;
 
@@ -22,16 +23,24 @@ public class AwarenessSpecialistWorkAreaJPanel extends javax.swing.JPanel {
     private JPanel mainJPanel;
     private UserAccount account;
     private Organization organization;
+	private Enterprise enterprise;
     Color TRANSPARENT = new Color(0,0,0,0);
 
     /**
      * Creates new form AwarenessSpecialistWorkAreaJPanel
      */
-    public AwarenessSpecialistWorkAreaJPanel(JPanel mainJPanel, UserAccount account, Organization organization) {
-        initComponents();
-        this.mainJPanel = mainJPanel;
-        this.account = account;
-        this.organization = organization;
+    public AwarenessSpecialistWorkAreaJPanel(JPanel mainJPanel, UserAccount account, Organization organization, Enterprise enterprise) {
+	initComponents();
+	setBackgroundImage();
+	this.mainJPanel = mainJPanel;
+	this.account = account;
+	this.organization = organization;
+	this.enterprise = enterprise;
+	WorkareaJPanel panel = new WorkareaJPanel(formContainerPanel, this.account, this.organization, this.enterprise);
+	CardLayout layout = (CardLayout) formContainerPanel.getLayout();
+
+	formContainerPanel.add("Dashboard", panel);
+	layout.next(formContainerPanel);
     }
     
     private void setBackgroundImage() {
@@ -108,8 +117,8 @@ public class AwarenessSpecialistWorkAreaJPanel extends javax.swing.JPanel {
             topPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(topPanelLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addComponent(logo, javax.swing.GroupLayout.PREFERRED_SIZE, 604, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 293, Short.MAX_VALUE)
+                .addComponent(logo, javax.swing.GroupLayout.PREFERRED_SIZE, 735, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 162, Short.MAX_VALUE)
                 .addComponent(logoutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -161,9 +170,9 @@ public class AwarenessSpecialistWorkAreaJPanel extends javax.swing.JPanel {
 
     private void logoutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutBtnActionPerformed
         // TODO add your handling code here:
-        mainPanel.remove(this);
-        CardLayout layout = (CardLayout) mainPanel.getLayout();
-        layout.previous(mainPanel);
+        mainJPanel.remove(this);
+        CardLayout layout = (CardLayout) mainJPanel.getLayout();
+        layout.previous(mainJPanel);
     }//GEN-LAST:event_logoutBtnActionPerformed
 
 

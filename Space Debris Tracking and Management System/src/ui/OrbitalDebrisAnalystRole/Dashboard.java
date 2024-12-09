@@ -4,18 +4,67 @@
  */
 package ui.OrbitalDebrisAnalystRole;
 
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Image;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.table.DefaultTableModel;
+import model.AstroSky.EcoSystem;
+import model.Enterprise.Enterprise;
+import model.Entities.Debris;
+import model.Organization.OrbitalDebrisManagement;
+import model.Organization.Organization;
+import model.Organization.SpaceSituationalAwarenessManagement;
+import model.UserAccount.UserAccount;
+import model.WorkQueue.AnalyzeDebrisRequest;
+
 /**
  *
  * @author mridu
  */
 public class Dashboard extends javax.swing.JPanel {
+	private Image backgroundImage;
+	private JPanel mainJPanel;
+	private UserAccount account;
+	private OrbitalDebrisManagement organization;
+	private Enterprise enterprise;	
+	private EcoSystem system;
 
-    /**
-     * Creates new form Dashboard
-     */
-    public Dashboard() {
-        initComponents();
-    }
+	/**
+	 * Creates new form Dashboard
+	 */
+	public Dashboard(JPanel mainJPanel, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem system) {
+		initComponents();
+		this.mainJPanel = mainJPanel;
+		this.account = account;
+		this.organization = (OrbitalDebrisManagement) organization;
+		this.enterprise = enterprise;
+		this.system = system;
+		refreshTable();
+		
+	}
+	
+	private void refreshTable() {
+		// Assuming 'organization' is the current organization and it has a 'getDebrisList()' method
+		DefaultTableModel model = (DefaultTableModel) odaDebrisTable.getModel(); // Assume debrisTable is your JTable
+		model.setRowCount(0); // Clear existing rows
+
+		// Retrieve the debris list from the organization
+		List<Debris> debrisList = organization.getDebrisList(); // Adjust method call if necessary
+
+		// Populate the table with data
+		for (Debris debris : debrisList) {
+			Object[] row = new Object[5];
+			row[0] = debris;      // Debris ID
+			row[1] = debris.getCoordinates();  // Coordinates
+			row[2] = debris.getSize();         // Size
+			row[3] = debris.getVelocity();     // Velocity
+			row[4] = debris.getStatus();
+			model.addRow(row);
+		}
+	}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -43,14 +92,18 @@ public class Dashboard extends javax.swing.JPanel {
         odaViewDebrisStatusTitle = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(255, 255, 255));
-        setForeground(new java.awt.Color(51, 51, 51));
+        setForeground(new java.awt.Color(0, 0, 0));
 
+        odaDebrisID.setForeground(new java.awt.Color(0, 0, 0));
         odaDebrisID.setText("Debris ID");
 
+        odaCoordinates.setForeground(new java.awt.Color(0, 0, 0));
         odaCoordinates.setText("Coordinates");
 
+        odaSize.setForeground(new java.awt.Color(0, 0, 0));
         odaSize.setText("Size");
 
+        odaVelocity.setForeground(new java.awt.Color(0, 0, 0));
         odaVelocity.setText("Velocity");
 
         odaDebrisTable.setModel(new javax.swing.table.DefaultTableModel(
@@ -175,6 +228,7 @@ public class Dashboard extends javax.swing.JPanel {
         });
 
         odaViewDebrisStatusTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        odaViewDebrisStatusTitle.setForeground(new java.awt.Color(0, 0, 0));
         odaViewDebrisStatusTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         odaViewDebrisStatusTitle.setText("Orbital Debris Monitoring and Reporting");
 
@@ -272,57 +326,71 @@ public class Dashboard extends javax.swing.JPanel {
     }//GEN-LAST:event_odaAddDebrisBtnMouseExited
 
     private void odaAddDebrisBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_odaAddDebrisBtnActionPerformed
-        // TODO add your handling code here:
-        Enterprise enterprise = (Enterprise) enterpriseJComboBox.getSelectedItem();
+	// TODO add your handling code here:
+	String debrisID = odaDebrisIDTextField.getText().trim();
+	String coordinates = odaCoordinatesTextField.getText().trim();
+	String sizeStr = odaSizeTextField.getText().trim();
+	String velocityStr = odaVelocityTextField.getText().trim();
 
-        String username = usernameJTextField.getText();
-        String password = String.valueOf(passwordJPasswordField.getPassword());
-        String name = odaDebrisIDTextField.getText();
+	// Validation
+	if (debrisID.isEmpty()) {
+		JOptionPane.showMessageDialog(this, "Debris ID cannot be empty.", "Error", JOptionPane.ERROR_MESSAGE);
+		odaDebrisIDTextField.requestFocus();
+		return;
+	}
 
-        // Validations
-        if (enterprise == null) {
-            JOptionPane.showMessageDialog(this, "Please select an enterprise from the dropdown.", "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        if (username.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Username cannot be empty.", "Error", JOptionPane.ERROR_MESSAGE);
-            usernameJTextField.requestFocus();
-            return;
-        }
-        if (password.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Password cannot be empty.", "Error", JOptionPane.ERROR_MESSAGE);
-            passwordJPasswordField.requestFocus();
-            return;
-        }
-        if (name.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Name cannot be empty.", "Error", JOptionPane.ERROR_MESSAGE);
-            odaDebrisIDTextField.requestFocus();
-            return;
-        }
+	if (coordinates.isEmpty()) {
+		JOptionPane.showMessageDialog(this, "Coordinates cannot be empty.", "Error", JOptionPane.ERROR_MESSAGE);
+		odaCoordinatesTextField.requestFocus();
+		return;
+	}
 
-        // Check if the username already exists
-        for (Network network : system.getNetworkList()) {
-            for (Enterprise e : network.getEnterpriseDirectory().getEnterpriseList()) {
-                for (UserAccount account : e.getUserAccountDirectory().getUserAccountList()) {
-                    if (account.getUsername().equals(username)) {
-                        JOptionPane.showMessageDialog(this, "Username already exists. Please choose a different username.", "Error", JOptionPane.ERROR_MESSAGE);
-                        usernameJTextField.requestFocus();
-                        return;
-                    }
-                }
-            }
-        }
+	double size;
+	try {
+		size = Double.parseDouble(sizeStr);
+		if (size <= 0) {
+			JOptionPane.showMessageDialog(this, "Size must be a positive number.", "Error", JOptionPane.ERROR_MESSAGE);
+			odaSizeTextField.requestFocus();
+			return;
+		}
+	} catch (NumberFormatException ex) {
+		JOptionPane.showMessageDialog(this, "Invalid size. Please enter a valid number.", "Error", JOptionPane.ERROR_MESSAGE);
+		odaSizeTextField.requestFocus();
+		return;
+	}
 
-        Employee employee = enterprise.getEmployeeDirectory().createEmployee(name);
-        enterprise.getUserAccountDirectory().createUserAccount(username, password, employee, new AdminRole());
+	double velocity;
+	try {
+		velocity = Double.parseDouble(velocityStr);
+		if (velocity <= 0) {
+			JOptionPane.showMessageDialog(this, "Velocity must be a positive number.", "Error", JOptionPane.ERROR_MESSAGE);
+			odaVelocityTextField.requestFocus();
+			return;
+		}
+	} catch (NumberFormatException ex) {
+		JOptionPane.showMessageDialog(this, "Invalid velocity. Please enter a valid number.", "Error", JOptionPane.ERROR_MESSAGE);
+		odaVelocityTextField.requestFocus();
+		return;
+	}
 
-        populateTable();
-        JOptionPane.showMessageDialog(this, "Enterprise Admin Created Successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+	Debris debris = organization.addDebris();
+	debris.setDebrisID(debrisID);
+	debris.setCoordinates(coordinates);
+	debris.setSize(size);
+	debris.setVelocity(velocity);
 
-        // Clear input fields after successful submission
-        usernameJTextField.setText("");
-        passwordJPasswordField.setText("");
-        odaDebrisIDTextField.setText("");
+	// Refresh the table
+	refreshTable();
+
+	// Show success message
+	JOptionPane.showMessageDialog(this, "Debris added successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+
+	// Clear the input fields
+	odaDebrisIDTextField.setText("");
+	odaCoordinatesTextField.setText("");
+	odaSizeTextField.setText("");
+	odaVelocityTextField.setText("");
+	
     }//GEN-LAST:event_odaAddDebrisBtnActionPerformed
 
     private void odaRefreshTableBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaRefreshTableBtnMouseEntered
@@ -335,6 +403,7 @@ public class Dashboard extends javax.swing.JPanel {
 
     private void odaRefreshTableBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_odaRefreshTableBtnActionPerformed
         // TODO add your handling code here:
+	refreshTable();
     }//GEN-LAST:event_odaRefreshTableBtnActionPerformed
 
     private void odaViewDetailsBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaViewDetailsBtnMouseEntered
@@ -347,6 +416,29 @@ public class Dashboard extends javax.swing.JPanel {
 
     private void odaViewDetailsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_odaViewDetailsBtnActionPerformed
         // TODO add your handling code here:
+	int selectedRow = odaDebrisTable.getSelectedRow(); // Get selected row index
+
+	// Check if a row is selected
+	if (selectedRow < 0) {
+		JOptionPane.showMessageDialog(this, "Please select a debris entry to view details.", "Error", JOptionPane.ERROR_MESSAGE);
+		return;
+	}
+
+	// Get the debris object from the table's selected row
+	Debris selectedDebris = (Debris) odaDebrisTable.getValueAt(selectedRow, 0); // Ensure debrisList matches table rows
+
+	// Check if the status is "Completed"
+	String status = selectedDebris.getStatus(); // Assuming Debris has a getStatus() method
+	if (!"Completed".equalsIgnoreCase(status)) {
+		JOptionPane.showMessageDialog(this, "Cannot view details unless the debris analysis is completed.", "Error", JOptionPane.ERROR_MESSAGE);
+		return;
+	}
+
+	// Navigate to the detailed view page
+	CardLayout layout = (CardLayout) mainJPanel.getLayout(); // Replace 'mainPanel' with your actual parent container
+	ViewStatusDetails panel = new ViewStatusDetails(mainJPanel, account, organization, selectedDebris);
+	mainJPanel.add("DebrisDetailsPage", panel); // Add the detailed view panel
+	layout.next(mainJPanel);
     }//GEN-LAST:event_odaViewDetailsBtnActionPerformed
 
     private void odaNotifyESABtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaNotifyESABtnMouseEntered
@@ -359,6 +451,47 @@ public class Dashboard extends javax.swing.JPanel {
 
     private void odaNotifyESABtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_odaNotifyESABtnActionPerformed
         // TODO add your handling code here:
+	int selectedRow = odaDebrisTable.getSelectedRow(); // Get selected row index
+
+	// Check if a row is selected
+	if (selectedRow < 0) {
+		JOptionPane.showMessageDialog(this, "Please select a debris entry to view details.", "Error", JOptionPane.ERROR_MESSAGE);
+		return;
+	}
+
+	// Get the debris object from the table's selected row
+	Debris selectedDebris = (Debris) odaDebrisTable.getValueAt(selectedRow, 0); // Ensure debrisList matches table rows
+
+	String status = selectedDebris.getStatus(); // Assuming Debris has a getStatus() method
+	if ("Completed".equalsIgnoreCase(status) || "Sent".equalsIgnoreCase(status)) {
+		JOptionPane.showMessageDialog(this, "Cannot request for debris that's already in Completed or Sent status.", "Error", JOptionPane.ERROR_MESSAGE);
+		return;
+	}
+	
+	Enterprise searchEnterprise = system.getNetworkList().get(0).getEnterpriseDirectory().findEnterprise("esa");
+		System.out.println(system.getNetworkList());
+		System.out.println(searchEnterprise);
+		
+	Organization org = null;
+	for (Organization x : searchEnterprise.getOrganizationDirectory().getOrganizationList()){
+		System.out.println(x.getName());
+		if (x instanceof SpaceSituationalAwarenessManagement){
+			org = x;
+			break;
+		}
+	}
+	if (org!=null){
+		AnalyzeDebrisRequest request = new AnalyzeDebrisRequest();
+		request.setDebris(selectedDebris);
+		request.setSender(account);
+		request.setStatus("Sent");
+		selectedDebris.setRequest(request);
+		selectedDebris.setStatus("Sent");
+		JOptionPane.showMessageDialog(this, "Request Created Successfully", "Info", JOptionPane.INFORMATION_MESSAGE);
+		org.getWorkQueue().getWorkRequestList().add(request);
+		account.getWorkQueue().getWorkRequestList().add(request);
+		refreshTable();
+	}
     }//GEN-LAST:event_odaNotifyESABtnActionPerformed
 
 

@@ -10,6 +10,7 @@ import model.Enterprise.Enterprise;
 import model.Organization.OrbitalDebrisManagement;
 import model.Organization.Organization;
 import model.UserAccount.UserAccount;
+import ui.OrbitalDebrisAnalystRole.DebrisAnalystWorkAreaJPanel;
 
 /**
  *
@@ -19,6 +20,6 @@ public class OrbitalDebrisAnalyst extends Role{
 
 	@Override
 	public JPanel createWorkArea(JPanel userProcessContainer, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem business) {
-		return new OrbitalDebrisAnalystWorkAreaJPanel(userProcessContainer, account, (OrbitalDebrisManagement) organization, enterprise);
+		return new DebrisAnalystWorkAreaJPanel(userProcessContainer, account, (OrbitalDebrisManagement) organization, enterprise, business);
 	}   
 }
