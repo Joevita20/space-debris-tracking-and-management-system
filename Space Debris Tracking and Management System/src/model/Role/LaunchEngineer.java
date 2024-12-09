@@ -10,6 +10,7 @@ import model.Enterprise.Enterprise;
 import model.Organization.LaunchManagement;
 import model.Organization.Organization;
 import model.UserAccount.UserAccount;
+import ui.LaunchEngineerRole.LaunchEngineerWorkAreaJPanel;
 
 /**
  *
@@ -19,7 +20,7 @@ public class LaunchEngineer extends Role{
 
     @Override
     public JPanel createWorkArea(JPanel userProcessContainer, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem business) {
-        return new LaunchEngineerWorkAreaJPanel(userProcessContainer, account, (LaunchManagement)organization, enterprise);
+        return new LaunchEngineerWorkAreaJPanel(userProcessContainer, account, (LaunchManagement)organization, enterprise, business);
     }
     
 }

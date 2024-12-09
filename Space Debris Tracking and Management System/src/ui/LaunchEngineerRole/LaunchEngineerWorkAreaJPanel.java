@@ -10,6 +10,8 @@ import java.awt.Graphics;
 import java.awt.Image;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
+import model.AstroSky.EcoSystem;
+import model.Enterprise.Enterprise;
 import model.Organization.Organization;
 import model.UserAccount.UserAccount;
 
@@ -22,16 +24,21 @@ public class LaunchEngineerWorkAreaJPanel extends javax.swing.JPanel {
     private JPanel mainJPanel;
     private UserAccount account;
     private Organization organization;
+    private Enterprise enterprise;	
+    private EcoSystem system;
     Color TRANSPARENT = new Color(0,0,0,0);
 
     /**
      * Creates new form LaunchEngineerWorkAreaJPanel
      */
-    public LaunchEngineerWorkAreaJPanel(JPanel mainJPanel, UserAccount account, Organization organization) {
+    public LaunchEngineerWorkAreaJPanel(JPanel mainJPanel, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem system) {
         initComponents();
+        setBackgroundImage();
         this.mainJPanel = mainJPanel;
         this.account = account;
         this.organization = organization;
+        this.enterprise = enterprise;
+	this.system = system;
     }
     private void setBackgroundImage() {
 		this.backgroundImage = new ImageIcon(getClass().getResource("/assets/admin-4k.jpg")).getImage();
