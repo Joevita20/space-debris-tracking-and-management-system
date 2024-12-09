@@ -25,6 +25,20 @@ public class EnterpriseDirectory {
     public EnterpriseDirectory(){
         enterpriseList=new ArrayList<Enterprise>();
     }
+	
+	public Enterprise findEnterprise(String name) {
+		if (name == null || name.trim().isEmpty()) {
+			return null; // Return null if the name is invalid
+		}
+
+		for (Enterprise enterprise : enterpriseList) {
+			if (enterprise.getName().equalsIgnoreCase(name)) {
+				return enterprise; // Found the enterprise with the matching name
+			}
+		}
+
+		return null;
+	}
     
     //Create enterprise
     public Enterprise createAndAddEnterprise(String name,Enterprise.EnterpriseType type){

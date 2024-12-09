@@ -10,6 +10,7 @@ import model.Enterprise.Enterprise;
 import model.Organization.Organization;
 import model.Organization.SpaceSituationalAwarenessManagement;
 import model.UserAccount.UserAccount;
+import ui.SpaceSituationalAwarenessSpecialistRole.AwarenessSpecialistWorkAreaJPanel;
 
 /**
  *
@@ -18,6 +19,6 @@ import model.UserAccount.UserAccount;
 public class SpaceSituationalAwarenessSpecialist extends Role{
 	@Override
 	public JPanel createWorkArea(JPanel userProcessContainer, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem business) {
-		return new SpaceSituationalAwarenessSpecialistWorkAreaJPanel(userProcessContainer, account, (SpaceSituationalAwarenessManagement)organization, enterprise);
+		return new AwarenessSpecialistWorkAreaJPanel(userProcessContainer, account, (SpaceSituationalAwarenessManagement)organization, enterprise);
 	}
 }
