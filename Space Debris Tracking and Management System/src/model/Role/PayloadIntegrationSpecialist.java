@@ -10,6 +10,7 @@ import model.Enterprise.Enterprise;
 import model.Organization.Organization;
 import model.Organization.PayloadManagement;
 import model.UserAccount.UserAccount;
+import ui.PayloadIntegrationSpecialistRole.PayloadIntegrationSpecialistWorkAreaJPanel;
 
 /**
  *
@@ -19,7 +20,7 @@ public class PayloadIntegrationSpecialist extends Role{
 
     @Override
     public JPanel createWorkArea(JPanel userProcessContainer, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem business) {
-        return new PayloadIntegrationSpecialistWorkAreaJPanel(userProcessContainer, account, (PayloadManagement)organization, enterprise);
+        return new PayloadIntegrationSpecialistWorkAreaJPanel(userProcessContainer, account, (PayloadManagement)organization, enterprise, business);
     }
     
 }

@@ -19,7 +19,7 @@ public class LaunchEngineer extends Role{
 
     @Override
     public JPanel createWorkArea(JPanel userProcessContainer, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem business) {
-        return new LaunchEngineerWorkAreaJPanel(userProcessContainer, account, (LaunchManagement)organization, enterprise);
+        return new LaunchEngineerWorkAreaJPanel(userProcessContainer, account, (LaunchManagement)organization, enterprise, business);
     }
     
 }

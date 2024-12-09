@@ -10,6 +10,8 @@ import java.awt.Graphics;
 import java.awt.Image;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
+import model.AstroSky.EcoSystem;
+import model.Enterprise.Enterprise;
 import model.Organization.Organization;
 import model.UserAccount.UserAccount;
 
@@ -18,31 +20,40 @@ import model.UserAccount.UserAccount;
  * @author mridu
  */
 public class PayloadIntegrationSpecialistWorkAreaJPanel extends javax.swing.JPanel {
+
     private Image backgroundImage;
     private JPanel mainJPanel;
     private UserAccount account;
     private Organization organization;
-    Color TRANSPARENT = new Color(0,0,0,0);
+    private Enterprise enterprise;
+    private EcoSystem system;
+    Color TRANSPARENT = new Color(0, 0, 0, 0);
 
     /**
      * Creates new form PayloadIntegrationSpecialistWorkAreaJPanel
      */
-    public PayloadIntegrationSpecialistWorkAreaJPanel() {
+    public PayloadIntegrationSpecialistWorkAreaJPanel(JPanel mainJPanel, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem system) {
         initComponents();
+        setBackgroundImage();
+        this.mainJPanel = mainJPanel;
+        this.account = account;
+        this.organization = organization;
+        this.enterprise = enterprise;
+        this.system = system;
     }
-    
+
     private void setBackgroundImage() {
-		this.backgroundImage = new ImageIcon(getClass().getResource("/assets/admin-4k.jpg")).getImage();
-		topPanel.setBackground(TRANSPARENT);
-		mainPanel.setBackground(TRANSPARENT);
-	}
-    
+        this.backgroundImage = new ImageIcon(getClass().getResource("/assets/admin-4k.jpg")).getImage();
+        topPanel.setBackground(TRANSPARENT);
+        mainPanel.setBackground(TRANSPARENT);
+    }
+
     @Override
-	protected void paintComponent(Graphics g) {
-		super.paintComponent(g);
-		// Draw the image scaled to the panel size
-		g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
-	}
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        // Draw the image scaled to the panel size
+        g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
