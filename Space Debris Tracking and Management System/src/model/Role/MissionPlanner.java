@@ -10,6 +10,7 @@ import model.Enterprise.Enterprise;
 import model.Organization.MissionPlanManagement;
 import model.Organization.Organization;
 import model.UserAccount.UserAccount;
+import ui.MissionPlannerRole.MissionPlannerWorkAreaJPanel;
 
 /**
  *
@@ -18,6 +19,6 @@ import model.UserAccount.UserAccount;
 public class MissionPlanner extends Role{
 	@Override
 	public JPanel createWorkArea(JPanel userProcessContainer, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem business) {
-		return new MissionPlannerWorkAreaJPanel(userProcessContainer, account, (MissionPlanManagement) organization, enterprise);
+		return new MissionPlannerWorkAreaJPanel(userProcessContainer, account, (MissionPlanManagement) organization, enterprise, business);
 	}
 }
