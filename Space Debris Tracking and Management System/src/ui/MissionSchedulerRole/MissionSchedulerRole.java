@@ -4,17 +4,34 @@
  */
 package ui.MissionSchedulerRole;
 
+import javax.swing.JPanel;
+import model.AstroSky.EcoSystem;
+import model.Enterprise.Enterprise;
+import model.Organization.Organization;
+import model.UserAccount.UserAccount;
+
 /**
  *
  * @author mridu
  */
 public class MissionSchedulerRole extends javax.swing.JPanel {
 
+    private  JPanel mainJPanel;
+    private  UserAccount account;
+    private  Organization organization;
+    private  Enterprise enterprise;
+    private  EcoSystem system;
+
     /**
      * Creates new form MissionSchedulerRole
      */
-    public MissionSchedulerRole() {
+    public MissionSchedulerRole(JPanel mainJPanel, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem system) {
         initComponents();
+        this.mainJPanel = mainJPanel;
+        this.account = account;
+        this.organization = organization;
+        this.enterprise = enterprise;
+        this.system = system;
     }
 
     /**
@@ -26,36 +43,36 @@ public class MissionSchedulerRole extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        odaViewDebrisStatusTitle = new javax.swing.JLabel();
-        odaDebrisID = new javax.swing.JLabel();
-        odaDebrisIDTextField = new javax.swing.JTextField();
-        odaCoordinates = new javax.swing.JLabel();
-        odaCoordinatesTextField = new javax.swing.JTextField();
-        odaSize = new javax.swing.JLabel();
-        odaSizeTextField = new javax.swing.JTextField();
-        odaVelocity = new javax.swing.JLabel();
+        missionSchedulingTitle = new javax.swing.JLabel();
+        missionSchedulingDebrisID = new javax.swing.JLabel();
+        missionSchedulingDebrisIDTextField = new javax.swing.JTextField();
+        missionSchedulingPayloadID = new javax.swing.JLabel();
+        missionSchedulingPayloadIDTextField = new javax.swing.JTextField();
+        missionSchedulingRocketName = new javax.swing.JLabel();
+        missionSchedulingLaunchDateTextField = new javax.swing.JTextField();
+        missionSchedulingLaunchDate = new javax.swing.JLabel();
         odaAddDebrisBtn = new javax.swing.JButton();
-        jDateChooser1 = new com.toedter.calendar.JDateChooser();
+        missionSchedulingRocketNameTextField = new javax.swing.JTextField();
 
         setBackground(new java.awt.Color(255, 255, 255));
 
-        odaViewDebrisStatusTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        odaViewDebrisStatusTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        odaViewDebrisStatusTitle.setText("Mission Scheduling");
+        missionSchedulingTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        missionSchedulingTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        missionSchedulingTitle.setText("Mission Scheduling");
 
-        odaDebrisID.setText("Debris ID");
+        missionSchedulingDebrisID.setText("Debris ID");
 
-        odaDebrisIDTextField.addActionListener(new java.awt.event.ActionListener() {
+        missionSchedulingDebrisIDTextField.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                odaDebrisIDTextFieldActionPerformed(evt);
+                missionSchedulingDebrisIDTextFieldActionPerformed(evt);
             }
         });
 
-        odaCoordinates.setText("Payload ID");
+        missionSchedulingPayloadID.setText("Payload ID");
 
-        odaSize.setText("Rocket Name");
+        missionSchedulingRocketName.setText("Rocket Name");
 
-        odaVelocity.setText("Launch Date");
+        missionSchedulingLaunchDate.setText("Launch Date");
 
         odaAddDebrisBtn.setBackground(new java.awt.Color(0, 0, 0));
         odaAddDebrisBtn.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
@@ -90,23 +107,23 @@ public class MissionSchedulerRole extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(odaViewDebrisStatusTitle, javax.swing.GroupLayout.DEFAULT_SIZE, 847, Short.MAX_VALUE)
+                        .addComponent(missionSchedulingTitle, javax.swing.GroupLayout.DEFAULT_SIZE, 847, Short.MAX_VALUE)
                         .addContainerGap())
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(odaDebrisID)
-                                    .addComponent(odaVelocity)
-                                    .addComponent(odaSize)
-                                    .addComponent(odaCoordinates))
+                                    .addComponent(missionSchedulingDebrisID)
+                                    .addComponent(missionSchedulingLaunchDate)
+                                    .addComponent(missionSchedulingRocketName)
+                                    .addComponent(missionSchedulingPayloadID))
                                 .addGap(37, 37, 37)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(odaSizeTextField, javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jDateChooser1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 140, Short.MAX_VALUE)
-                                    .addComponent(odaCoordinatesTextField, javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(odaDebrisIDTextField))
+                                    .addComponent(missionSchedulingLaunchDateTextField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 140, Short.MAX_VALUE)
+                                    .addComponent(missionSchedulingPayloadIDTextField, javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(missionSchedulingDebrisIDTextField)
+                                    .addComponent(missionSchedulingRocketNameTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 140, Short.MAX_VALUE))
                                 .addGap(278, 278, 278))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                                 .addComponent(odaAddDebrisBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -116,24 +133,24 @@ public class MissionSchedulerRole extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(16, 16, 16)
-                .addComponent(odaViewDebrisStatusTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(missionSchedulingTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(125, 125, 125)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(odaDebrisIDTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(odaDebrisID))
+                    .addComponent(missionSchedulingDebrisIDTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(missionSchedulingDebrisID))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(odaCoordinatesTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(odaCoordinates))
+                    .addComponent(missionSchedulingPayloadIDTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(missionSchedulingPayloadID))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(odaSize)
-                    .addComponent(odaSizeTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jDateChooser1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(odaVelocity))
-                .addGap(37, 37, 37)
+                    .addComponent(missionSchedulingRocketName)
+                    .addComponent(missionSchedulingRocketNameTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(21, 21, 21)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(missionSchedulingLaunchDate)
+                    .addComponent(missionSchedulingLaunchDateTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(34, 34, 34)
                 .addComponent(odaAddDebrisBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(191, Short.MAX_VALUE))
         );
@@ -148,74 +165,24 @@ public class MissionSchedulerRole extends javax.swing.JPanel {
     }//GEN-LAST:event_odaAddDebrisBtnMouseExited
 
     private void odaAddDebrisBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_odaAddDebrisBtnActionPerformed
-        // TODO add your handling code here:
-        Enterprise enterprise = (Enterprise) enterpriseJComboBox.getSelectedItem();
-
-        String username = usernameJTextField.getText();
-        String password = String.valueOf(passwordJPasswordField.getPassword());
-        String name = odaDebrisIDTextField.getText();
-
-        // Validations
-        if (enterprise == null) {
-            JOptionPane.showMessageDialog(this, "Please select an enterprise from the dropdown.", "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        if (username.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Username cannot be empty.", "Error", JOptionPane.ERROR_MESSAGE);
-            usernameJTextField.requestFocus();
-            return;
-        }
-        if (password.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Password cannot be empty.", "Error", JOptionPane.ERROR_MESSAGE);
-            passwordJPasswordField.requestFocus();
-            return;
-        }
-        if (name.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Name cannot be empty.", "Error", JOptionPane.ERROR_MESSAGE);
-            odaDebrisIDTextField.requestFocus();
-            return;
-        }
-
-        // Check if the username already exists
-        for (Network network : system.getNetworkList()) {
-            for (Enterprise e : network.getEnterpriseDirectory().getEnterpriseList()) {
-                for (UserAccount account : e.getUserAccountDirectory().getUserAccountList()) {
-                    if (account.getUsername().equals(username)) {
-                        JOptionPane.showMessageDialog(this, "Username already exists. Please choose a different username.", "Error", JOptionPane.ERROR_MESSAGE);
-                        usernameJTextField.requestFocus();
-                        return;
-                    }
-                }
-            }
-        }
-
-        Employee employee = enterprise.getEmployeeDirectory().createEmployee(name);
-        enterprise.getUserAccountDirectory().createUserAccount(username, password, employee, new AdminRole());
-
-        populateTable();
-        JOptionPane.showMessageDialog(this, "Enterprise Admin Created Successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
-
-        // Clear input fields after successful submission
-        usernameJTextField.setText("");
-        passwordJPasswordField.setText("");
-        odaDebrisIDTextField.setText("");
+        
     }//GEN-LAST:event_odaAddDebrisBtnActionPerformed
 
-    private void odaDebrisIDTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_odaDebrisIDTextFieldActionPerformed
+    private void missionSchedulingDebrisIDTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_missionSchedulingDebrisIDTextFieldActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_odaDebrisIDTextFieldActionPerformed
+    }//GEN-LAST:event_missionSchedulingDebrisIDTextFieldActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private com.toedter.calendar.JDateChooser jDateChooser1;
+    private javax.swing.JLabel missionSchedulingDebrisID;
+    private javax.swing.JTextField missionSchedulingDebrisIDTextField;
+    private javax.swing.JLabel missionSchedulingLaunchDate;
+    private javax.swing.JTextField missionSchedulingLaunchDateTextField;
+    private javax.swing.JLabel missionSchedulingPayloadID;
+    private javax.swing.JTextField missionSchedulingPayloadIDTextField;
+    private javax.swing.JLabel missionSchedulingRocketName;
+    private javax.swing.JTextField missionSchedulingRocketNameTextField;
+    private javax.swing.JLabel missionSchedulingTitle;
     private javax.swing.JButton odaAddDebrisBtn;
-    private javax.swing.JLabel odaCoordinates;
-    private javax.swing.JTextField odaCoordinatesTextField;
-    private javax.swing.JLabel odaDebrisID;
-    private javax.swing.JTextField odaDebrisIDTextField;
-    private javax.swing.JLabel odaSize;
-    private javax.swing.JTextField odaSizeTextField;
-    private javax.swing.JLabel odaVelocity;
-    private javax.swing.JLabel odaViewDebrisStatusTitle;
     // End of variables declaration//GEN-END:variables
 }
