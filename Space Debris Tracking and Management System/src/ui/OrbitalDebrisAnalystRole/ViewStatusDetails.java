@@ -201,6 +201,8 @@ public class ViewStatusDetails extends javax.swing.JPanel {
 	
 	AnalyzeDebrisRequest request = (AnalyzeDebrisRequest) odaViewDebrisStatusTable.getValueAt(selectedRow, 0); // Ensure debrisList matches table rows
 	
+	
+	
     }//GEN-LAST:event_odaAlertMissionPlannerBtnActionPerformed
 
     private void odaBackBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaBackBtnMouseEntered
