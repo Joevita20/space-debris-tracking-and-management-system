@@ -10,6 +10,7 @@ import model.Enterprise.Enterprise;
 import model.Organization.LaunchManagement;
 import model.Organization.Organization;
 import model.UserAccount.UserAccount;
+import ui.LaunchEngineerRole.LaunchEngineerWorkAreaJPanel;
 
 /**
  *

@@ -10,6 +10,7 @@ import model.Enterprise.Enterprise;
 import model.Organization.Organization;
 import model.Organization.RoboticManagement;
 import model.UserAccount.UserAccount;
+import ui.RoboticsEngineerRole.RoboticsEngineerWorkAreaJPanel;
 
 /**
  *
@@ -19,7 +20,7 @@ public class RoboticsEngineer extends Role{
 
     @Override
     public JPanel createWorkArea(JPanel userProcessContainer, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem business) {
-        return new RoboticsEngineerWorkAreaJPanel(userProcessContainer, account, (RoboticManagement)organization, enterprise);
+        return new RoboticsEngineerWorkAreaJPanel(userProcessContainer, account, (RoboticManagement)organization, enterprise, business);
     }
     
 }

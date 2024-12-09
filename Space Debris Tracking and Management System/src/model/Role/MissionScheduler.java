@@ -10,6 +10,7 @@ import model.Enterprise.Enterprise;
 import model.Organization.MissionScheduleManagement;
 import model.Organization.Organization;
 import model.UserAccount.UserAccount;
+import ui.MissionSchedulerRole.MissionSchedulerWorkAreaJPanel;
 
 /**
  *
@@ -19,7 +20,7 @@ public class MissionScheduler extends Role{
 
     @Override
     public JPanel createWorkArea(JPanel userProcessContainer, UserAccount account, Organization organization, Enterprise enterprise, EcoSystem business) {
-        return new MissionSchedulerWorkAreaJPanel(userProcessContainer, account, (MissionScheduleManagement)organization, enterprise);
+        return new MissionSchedulerWorkAreaJPanel(userProcessContainer, account, (MissionScheduleManagement)organization, enterprise, business);
     }
     
 }
