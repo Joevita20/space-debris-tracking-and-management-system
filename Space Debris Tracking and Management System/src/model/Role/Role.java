@@ -24,8 +24,7 @@ public abstract class Role {
 		PayloadIntegrationSpecialist("Payload Integration Specialist"), 
 		RoboticsEngineer("Robotics Engineer"),
 		LaunchEngineer("Launch Engineer"),
-		MissionScheduler("Mission Scheduler"),
-		PolicyStrategist("Policy Strategist");
+		MissionScheduler("Mission Scheduler");
 
 		private String value;
 		private RoleType(String value){

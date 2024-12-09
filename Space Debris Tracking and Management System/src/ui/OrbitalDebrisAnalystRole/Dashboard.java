@@ -436,7 +436,7 @@ public class Dashboard extends javax.swing.JPanel {
 
 	// Navigate to the detailed view page
 	CardLayout layout = (CardLayout) mainJPanel.getLayout(); // Replace 'mainPanel' with your actual parent container
-	ViewStatusDetails panel = new ViewStatusDetails(mainJPanel, account, organization, selectedDebris);
+	ViewStatusDetails panel = new ViewStatusDetails(mainJPanel, account, organization, enterprise, selectedDebris);
 	mainJPanel.add("DebrisDetailsPage", panel); // Add the detailed view panel
 	layout.next(mainJPanel);
     }//GEN-LAST:event_odaViewDetailsBtnActionPerformed
@@ -469,8 +469,6 @@ public class Dashboard extends javax.swing.JPanel {
 	}
 	
 	Enterprise searchEnterprise = system.getNetworkList().get(0).getEnterpriseDirectory().findEnterprise("esa");
-		System.out.println(system.getNetworkList());
-		System.out.println(searchEnterprise);
 		
 	Organization org = null;
 	for (Organization x : searchEnterprise.getOrganizationDirectory().getOrganizationList()){

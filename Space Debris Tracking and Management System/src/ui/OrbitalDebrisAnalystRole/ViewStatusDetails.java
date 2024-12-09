@@ -10,11 +10,14 @@ import java.awt.Component;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.table.DefaultTableModel;
+import model.Enterprise.Enterprise;
 import model.Entities.Debris;
+import model.Organization.MissionPlanManagement;
 import model.Organization.OrbitalDebrisManagement;
 import model.Organization.Organization;
 import model.UserAccount.UserAccount;
 import model.WorkQueue.AnalyzeDebrisRequest;
+import model.WorkQueue.MissionPlannerRequest;
 
 /**
  *
@@ -24,15 +27,17 @@ public class ViewStatusDetails extends javax.swing.JPanel {
 	private JPanel mainJPanel;
 	private UserAccount account;
 	private Debris debris;
+	private Enterprise enterprise;
 	private OrbitalDebrisManagement organization;
     /**
      * Creates new form ViewStatusDetails
      */
-	public ViewStatusDetails(JPanel mainJPanel, UserAccount account, Organization organization, Debris debris) {
+	public ViewStatusDetails(JPanel mainJPanel, UserAccount account, Organization organization, Enterprise enterprise, Debris debris) {
 		initComponents();
 		this.mainJPanel = mainJPanel;
 		this.account = account;
 		this.debris = debris;
+		this.enterprise = enterprise;
 		this.organization = (OrbitalDebrisManagement) organization;
 		populateTable();
 	}
@@ -201,8 +206,24 @@ public class ViewStatusDetails extends javax.swing.JPanel {
 	
 	AnalyzeDebrisRequest request = (AnalyzeDebrisRequest) odaViewDebrisStatusTable.getValueAt(selectedRow, 0); // Ensure debrisList matches table rows
 	
+	Organization org = null;
+	for (Organization x : enterprise.getOrganizationDirectory().getOrganizationList()){
+		if (x instanceof MissionPlanManagement){
+			org = x;
+			break;
+		}
+	}
 	
-	
+	if (org!=null){
+		MissionPlannerRequest mRequest = new MissionPlannerRequest();
+		mRequest.setRequest(request);
+		mRequest.setSender(account);
+		mRequest.setStatus("Sent");
+
+		JOptionPane.showMessageDialog(this, "Request Created Successfully", "Info", JOptionPane.INFORMATION_MESSAGE);
+		org.getWorkQueue().getWorkRequestList().add(mRequest);
+		account.getWorkQueue().getWorkRequestList().add(mRequest);
+	}
     }//GEN-LAST:event_odaAlertMissionPlannerBtnActionPerformed
 
     private void odaBackBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_odaBackBtnMouseEntered

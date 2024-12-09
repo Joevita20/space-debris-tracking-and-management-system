@@ -40,6 +40,12 @@ public class MissionPlannerWorkAreaJPanel extends javax.swing.JPanel {
 		this.enterprise = enterprise;
 		this.organization = organization;
 		this.system = system;
+		
+		WorkareaJPanel panel = new WorkareaJPanel(mainJPanel, account, organization, enterprise, system);
+		CardLayout layout = (CardLayout) formContainerPanel.getLayout();
+		
+		formContainerPanel.add("LandingArea", panel);
+		layout.next(formContainerPanel);
 	}
 
 	private void setBackgroundImage() {
@@ -82,7 +88,7 @@ public class MissionPlannerWorkAreaJPanel extends javax.swing.JPanel {
         logo.setBackground(new java.awt.Color(255, 255, 255));
         logo.setFont(new java.awt.Font("Calibri", 1, 30)); // NOI18N
         logo.setForeground(new java.awt.Color(255, 255, 255));
-        logo.setText("Space Situational Awareness Specialist Dashboard");
+        logo.setText("Mission Planner Dashboard");
         logo.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
 
         logoutBtn.setBackground(new java.awt.Color(0, 0, 0));
@@ -116,15 +122,15 @@ public class MissionPlannerWorkAreaJPanel extends javax.swing.JPanel {
             topPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(topPanelLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addComponent(logo, javax.swing.GroupLayout.PREFERRED_SIZE, 604, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 143, Short.MAX_VALUE)
+                .addComponent(logo, javax.swing.GroupLayout.PREFERRED_SIZE, 662, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 235, Short.MAX_VALUE)
                 .addComponent(logoutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         topPanelLayout.setVerticalGroup(
             topPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, topPanelLayout.createSequentialGroup()
-                .addContainerGap(21, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(topPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(logoutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(logo))
@@ -149,11 +155,11 @@ public class MissionPlannerWorkAreaJPanel extends javax.swing.JPanel {
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(splitPane, javax.swing.GroupLayout.DEFAULT_SIZE, 850, Short.MAX_VALUE)
+            .addComponent(splitPane, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(splitPane, javax.swing.GroupLayout.DEFAULT_SIZE, 575, Short.MAX_VALUE)
+            .addComponent(splitPane, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
     }// </editor-fold>//GEN-END:initComponents
 
