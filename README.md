@@ -1,5 +1,3 @@
-# Team : Wednesday_Group_18_FinalProject
-
 # Space Debris Tracking and Management System
 
 ## Overview
